@@ -1,0 +1,735 @@
+/* =========================================
+   ОСНОВНЫЕ НАСТРОЙКИ
+========================================= */
+
+.about-page {
+    --accent: #b42e40;
+    --ink: #111111;
+    --muted: #666666;
+    --line: #e5e5e5;
+    margin: 0;
+    background: #ffffff;
+    overflow-x: clip;
+}
+
+.about-main {
+    overflow: clip;
+}
+
+.about-shell {
+    width: min(1160px, calc(100% - 80px));
+    margin-inline: auto;
+}
+
+.about-main section[id] {
+    scroll-margin-top: 110px;
+}
+
+.about-page .header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: #f0f0f0;
+    border-bottom: 1px solid #dddddd;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, .035);
+}
+
+.about-page .brand__logo {
+    display: block;
+    width: 188px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* =========================================
+   ИНДИКАТОР ПРОКРУТКИ
+========================================= */
+
+.about-reading {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    pointer-events: none;
+}
+
+    .about-reading span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: var(--accent);
+        transform-origin: left center;
+        transform: scaleX(0);
+    }
+
+/* =========================================
+   ТИПОГРАФИКА
+========================================= */
+
+.about-kicker {
+    margin: 0 0 16px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .22em;
+}
+
+.about-main h1,
+.about-main h2,
+.about-main h3 {
+    margin: 0;
+    color: var(--ink);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 500;
+    line-height: 1.13;
+}
+
+.about-main h1 {
+    font-size: clamp(43px, 5vw, 76px);
+    letter-spacing: -.035em;
+}
+
+.about-main h2 {
+    font-size: clamp(34px, 4vw, 53px);
+    letter-spacing: -.025em;
+}
+
+.about-main h3 {
+    font-size: clamp(29px, 3.2vw, 45px);
+    letter-spacing: -.025em;
+}
+
+.about-main em {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+/* =========================================
+   ПРИВЕТСТВЕННЫЙ БЛОК
+========================================= */
+
+.about-hero {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    align-items: center;
+    gap: clamp(32px, 6vw, 90px);
+    padding: 65px 0 72px;
+}
+
+.about-lead {
+    max-width: 430px;
+    margin: 24px 0 26px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.about-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+    .about-text-link span {
+        transition: transform .25s ease;
+    }
+
+    .about-text-link:hover span {
+        transform: translate(2px, -2px);
+    }
+
+.about-hero-photo {
+    position: relative;
+    min-width: 0;
+    height: clamp(300px, 35vw, 490px);
+    margin: 0;
+}
+
+    /* Красный декоративный уголок фотографии */
+
+    .about-hero-photo::after {
+        content: "";
+        position: absolute;
+        bottom: -12px;
+        right: -12px;
+        width: 48px;
+        height: 48px;
+        border-right: 2px solid var(--accent);
+        border-bottom: 2px solid var(--accent);
+        pointer-events: none;
+    }
+
+    .about-hero-photo img,
+    .chapter-photo img,
+    .gallery-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background: #f0f0f0;
+    }
+
+/* =========================================
+   ИСТОРИЯ РЕСТОРАНА
+========================================= */
+
+.about-history {
+    padding: 70px 0 90px;
+    border-top: 1px solid var(--line);
+}
+
+.about-section-head {
+    max-width: 640px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+    .about-section-head > p:not(.about-kicker),
+    .about-cta > p:not(.about-kicker) {
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+/* Текст слева, фотография справа */
+
+.about-chapter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(38px, 7vw, 104px);
+    margin-bottom: 88px;
+}
+
+    .about-chapter:last-child {
+        margin-bottom: 0;
+    }
+
+/* Меняем фотографию и текст местами */
+
+.chapter-reverse .chapter-copy {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.chapter-reverse .chapter-photo {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.chapter-index {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .18em;
+}
+
+.chapter-copy p {
+    margin: 19px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.chapter-copy .about-text-link {
+    margin-top: 24px;
+}
+
+.chapter-photo {
+    margin: 0;
+    min-width: 0;
+}
+
+    .chapter-photo img {
+        height: clamp(280px, 32vw, 410px);
+    }
+
+    .chapter-photo figcaption {
+        margin-top: 12px;
+        padding-left: 12px;
+        border-left: 2px solid var(--accent);
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+/* =========================================
+   ЧЁРНЫЙ БЛОК С ЦИТАТОЙ
+========================================= */
+
+.about-quote {
+    padding: 65px 0 70px;
+    background: #111111;
+    color: #ffffff;
+    text-align: center;
+}
+
+    .about-quote span {
+        display: block;
+        color: #c94b5b;
+        font: 74px/.65 Georgia, serif;
+    }
+
+    .about-quote blockquote {
+        margin: 0;
+        color: #ffffff;
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(25px, 3.2vw, 44px);
+        font-weight: 500;
+        line-height: 1.3;
+    }
+
+    .about-quote p {
+        margin: 22px 0 0;
+        color: #dedede;
+        font-size: 12px;
+        letter-spacing: .17em;
+        text-transform: uppercase;
+    }
+
+/* =========================================
+   ИНТЕРЕСНЫЕ ФАКТЫ
+========================================= */
+
+.about-facts {
+    padding: 85px 0 0;
+}
+
+.about-demo-note {
+    display: block;
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.facts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 20px;
+}
+
+.fact {
+    padding: 25px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+    .fact:hover,
+    .fact[open] {
+        border-color: var(--accent);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, .04);
+    }
+
+    .fact summary {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+        gap: 8px;
+        list-style: none;
+        cursor: pointer;
+    }
+
+        .fact summary::-webkit-details-marker {
+            display: none;
+        }
+
+.fact-number {
+    grid-column: 1 / -1;
+    color: var(--accent);
+    font: 500 55px/1 'Playfair Display', Georgia, serif;
+}
+
+.fact-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.fact-plus {
+    color: var(--accent);
+    font-size: 25px;
+    line-height: 1;
+    transition: transform .25s ease;
+}
+
+.fact[open] .fact-plus {
+    transform: rotate(45deg);
+}
+
+.fact p {
+    margin: 18px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   ФОТОГАЛЕРЕЯ
+========================================= */
+
+.about-gallery {
+    padding: 85px 0 0;
+}
+
+.gallery-stage {
+    position: relative;
+    height: clamp(320px, 45vw, 530px);
+    background: #eeeeee;
+}
+
+.gallery-slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .55s ease, visibility .55s ease;
+}
+
+    .gallery-slide.is-active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .gallery-slide figcaption {
+        position: absolute;
+        bottom: 24px;
+        left: 24px;
+        padding: 13px 17px;
+        background: rgba(17, 17, 17, .85);
+        color: #ffffff;
+        font-size: 12px;
+        letter-spacing: .08em;
+    }
+
+.gallery-controls {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    background: #ffffff;
+}
+
+    .gallery-controls button {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border: 1px solid var(--line);
+        background: #ffffff;
+        color: var(--ink);
+        font-size: 20px;
+        cursor: pointer;
+        transition: .25s ease;
+    }
+
+        .gallery-controls button:hover {
+            color: #ffffff;
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+    .gallery-controls span {
+        min-width: 44px;
+        color: var(--accent);
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+    }
+
+/* =========================================
+   ЗАКЛЮЧИТЕЛЬНЫЙ БЛОК
+========================================= */
+
+.about-cta {
+    padding: 88px 0;
+    text-align: center;
+}
+
+.about-cta-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+    .about-cta-actions .button,
+    .about-outline-button {
+        padding: 15px 24px;
+        font-size: 13px;
+    }
+
+.about-outline-button {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    transition: .25s ease;
+}
+
+    .about-outline-button:hover {
+        color: #ffffff;
+        background: var(--accent);
+    }
+
+/* =========================================
+   АНИМАЦИЯ ПРИ ПРОКРУТКЕ
+========================================= */
+
+/* Начальное состояние */
+
+.about-reveal [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+    transition: opacity .85s ease, transform .85s cubic-bezier(.22, .61, .36, 1);
+}
+
+/* Появление слева */
+
+.about-reveal [data-reveal="left"] {
+    transform: translate3d(-65px, 0, 0);
+}
+
+/* Появление справа */
+
+.about-reveal [data-reveal="right"] {
+    transform: translate3d(65px, 0, 0);
+}
+
+/* Появление снизу */
+
+.about-reveal [data-reveal="up"] {
+    transform: translate3d(0, 30px, 0);
+}
+
+/* Конечное состояние */
+
+.about-reveal [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* =========================================
+   АДАПТИВ ПОД ПЛАНШЕТЫ
+========================================= */
+
+@media (max-width: 850px) {
+
+    .about-page .header .navigation {
+        background: #f0f0f0;
+    }
+
+    .about-shell {
+        width: calc(100% - 44px);
+    }
+
+    .about-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 42px 0 52px;
+    }
+
+    .about-chapter {
+        gap: 30px;
+        margin-bottom: 56px;
+    }
+
+    .about-history {
+        padding: 52px 0 60px;
+    }
+
+    .about-facts,
+    .about-gallery {
+        padding-top: 60px;
+    }
+
+    .about-section-head {
+        margin-bottom: 36px;
+    }
+
+    .facts-grid {
+        gap: 12px;
+    }
+
+    .fact {
+        padding: 18px;
+    }
+}
+
+/* =========================================
+   АДАПТИВ ПОД ТЕЛЕФОНЫ
+========================================= */
+
+@media (max-width: 600px) {
+
+    .about-page .brand__logo {
+        width: 96px;
+        height: 44px;
+    }
+
+    .about-shell {
+        width: calc(100% - 36px);
+    }
+
+    .about-hero-photo {
+        height: 290px;
+    }
+
+        .about-hero-photo::after {
+            bottom: -7px;
+            right: -7px;
+        }
+
+    .about-chapter {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .chapter-reverse .chapter-copy,
+    .chapter-reverse .chapter-photo {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .chapter-photo img {
+        height: 270px;
+    }
+
+    .facts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-stage {
+        height: 340px;
+    }
+
+    .gallery-controls {
+        bottom: 12px;
+        right: 12px;
+    }
+
+    .gallery-slide figcaption {
+        bottom: 76px;
+        left: 12px;
+    }
+
+    .about-cta {
+        padding: 60px 0;
+    }
+
+    .about-reveal [data-reveal="left"] {
+        transform: translate3d(-24px, 0, 0);
+    }
+
+    .about-reveal [data-reveal="right"] {
+        transform: translate3d(24px, 0, 0);
+    }
+
+    .about-reveal [data-reveal].is-visible {
+        transform: none;
+    }
+}
+
+/* =========================================
+   ДОСТУПНОСТЬ
+========================================= */
+
+.about-page :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .about-reveal [data-reveal] {
+        opacity: 1;
+        transform: none !important;
+        transition: none;
+    }
+
+    .gallery-slide {
+        transition: none;
+    }
+}
+/* =========================================
+   КНОПКА ПРОКРУТКИ НАВЕРХ
+========================================= */
+
+.scroll-to-top {
+    position: fixed;
+    right: 35px;
+    bottom: 35px;
+    z-index: 999;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity .4s ease, visibility .4s ease, transform .4s ease, background .3s ease;
+}
+
+    /* Появление кнопки */
+
+    .scroll-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    /* Белая стрелочка внутри кнопки */
+
+    .scroll-to-top::before {
+        content: "";
+        width: 12px;
+        height: 12px;
+        border-top: 2px solid #ffffff;
+        border-left: 2px solid #ffffff;
+        transform: rotate(45deg);
+        margin-top: 6px;
+    }
+
+    /* Эффект при наведении */
+
+    .scroll-to-top:hover {
+        background: #111111;
+        transform: translateY(-5px);
+    }
+
+/* Мобильная версия */
+
+@media (max-width: 600px) {
+
+    .scroll-to-top {
+        width: 45px;
+        height: 45px;
+        right: 20px;
+        bottom: 20px;
+    }
+}

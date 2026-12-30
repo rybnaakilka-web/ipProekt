@@ -1,0 +1,461 @@
+/* Общий индикатор навигации для всех страниц */
+.header .navigation {
+    position: relative;
+}
+.header .navigation > a {
+    position: relative;
+    transition: color .35s ease;
+}
+.header .navigation > a[aria-current="page"],
+.header .navigation > a:hover {
+    color: #b42e40;
+}
+.header .navigation > a.active::after {
+    display: none;
+}
+.header .navigation > a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 100%;
+    height: 2px;
+    background: #b42e40;
+}
+.header .navigation.has-indicator > a[aria-current="page"]::after {
+    display: none;
+}
+.nav-indicator {
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    height: 2px;
+    width: 0;
+    background: #b42e40;
+    pointer-events: none;
+    transition: transform .42s cubic-bezier(.25,.8,.25,1), width .42s cubic-bezier(.25,.8,.25,1);
+}
+.nav-indicator.no-transition { transition: none; }
+@media (max-width: 850px) {
+    .header .navigation { position: absolute; }
+    .header .navigation .nav-indicator { display: none; }
+    .header .navigation.has-indicator > a[aria-current="page"]::after,
+    .header .navigation > a[aria-current="page"]::after {
+        display: block;
+        width: var(--nav-text-width, 45px);
+        bottom: 6px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .nav-indicator, .header .navigation > a { transition: none; }
+}
+/* =========================================
+   ЗАКРЕПЛЁННЫЙ ХЕДЕР
+========================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: #f0f0f0;
+    border-bottom: 1px solid #dddddd;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.035);
+}
+
+html {
+    scroll-padding-top: 110px;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 850px) {
+    .header .navigation {
+        background: #f0f0f0;
+    }
+
+    html {
+        scroll-padding-top: 90px;
+    }
+}
+@media (min-width: 1151px) {
+    .header {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        min-height: 92px;
+        padding: 16px max(4.5vw, calc((100vw - 1360px) / 2));
+    }
+
+        .header .brand {
+            justify-self: start;
+        }
+
+        .header .navigation {
+            justify-self: center;
+            gap: clamp(14px, 2vw, 29px);
+        }
+
+    .header__actions {
+        justify-self: end;
+    }
+}
+/* =========================================
+   ОБЩИЙ ИНДИКАТОР ПРОКРУТКИ
+========================================= */
+
+.reading-progress {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    pointer-events: none;
+    z-index: 100;
+}
+
+    .reading-progress span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: #b42e40;
+        transform: scaleX(0);
+        transform-origin: left center;
+    }
+
+/* =========================================
+   МОДАЛЬНОЕ ОКНО БРОНИРОВАНИЯ
+========================================= */
+
+.booking-modal {
+    width: min(540px, calc(100% - 32px));
+    max-height: 90vh;
+    margin: auto;
+    padding: 38px;
+    border: none;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #111111;
+    overflow-y: auto;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, .2);
+}
+
+    .booking-modal[open] {
+        animation: bookingAppear .4s ease both;
+    }
+
+    /* Затемнение страницы */
+
+    .booking-modal::backdrop {
+        background: rgba(0, 0, 0, .55);
+        backdrop-filter: blur(5px);
+        animation: bookingBackdrop .4s ease both;
+    }
+
+@keyframes bookingAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes bookingBackdrop {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+body.booking-open {
+    overflow: hidden;
+}
+
+/* =========================================
+   КНОПКА ЗАКРЫТИЯ
+========================================= */
+
+.booking-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background: #f0f0f0;
+    color: #111111;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+    .booking-close:hover {
+        background: #b42e40;
+        color: #ffffff;
+        transform: rotate(90deg);
+    }
+
+/* =========================================
+   ЗАГОЛОВОК ФОРМЫ
+========================================= */
+
+.booking-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.booking-overline {
+    display: block;
+    margin-bottom: 12px;
+    color: #b42e40;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .3em;
+}
+
+.booking-heading h2 {
+    margin: 0 0 12px;
+    color: #111111;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 34px;
+    font-weight: 500;
+}
+
+.booking-heading p {
+    margin: 0;
+    color: #777777;
+    font-size: 13px;
+}
+
+/* =========================================
+   ВОПРОСЫ И ПОЛЯ ВВОДА
+========================================= */
+
+.booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.booking-field {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.booking-question {
+    color: #111111;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.booking-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    padding: 14px 16px;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    background: #fafafa;
+    color: #111111;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .25s ease, background .25s ease, box-shadow .25s ease;
+}
+
+    .booking-input::placeholder {
+        color: #999999;
+    }
+
+    .booking-input:hover {
+        border-color: #b42e40;
+    }
+
+    .booking-input:focus {
+        border-color: #b42e40;
+        background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(180, 46, 64, .08);
+    }
+
+/* =========================================
+   ДАТА И ВРЕМЯ
+========================================= */
+
+.booking-date-time {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.booking-small-label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #777777;
+    font-size: 12px;
+}
+
+/* =========================================
+   РАЗДЕЛИТЕЛЬ МЕЖДУ ПОЧТОЙ И ТЕЛЕФОНОМ
+========================================= */
+
+.booking-or {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #999999;
+    font-size: 12px;
+}
+
+    .booking-or::before,
+    .booking-or::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #e5e5e5;
+    }
+
+/* =========================================
+   КНОПКА ОТПРАВКИ
+========================================= */
+
+.booking-submit {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: #b42e40;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+
+    .booking-submit:hover {
+        background: #111111;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 20px rgba(0, 0, 0, .15);
+    }
+
+    .booking-submit:active {
+        transform: translateY(0);
+    }
+
+.booking-status {
+    margin: 0;
+    color: #666666;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+    .booking-status:empty {
+        display: none;
+    }
+
+.booking-note {
+    margin: -10px 0 0;
+    color: #777777;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* =========================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+========================================= */
+
+@media (max-width: 600px) {
+
+    .booking-modal {
+        padding: 30px 22px 24px;
+        border-radius: 16px;
+    }
+
+    .booking-heading h2 {
+        font-size: 27px;
+    }
+
+    .booking-form {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .booking-date-time {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .booking-modal[open],
+    .booking-modal::backdrop {
+        animation: none;
+    }
+}
+
+/* =========================================
+   АНИМАЦИЯ ЗАКРЫТИЯ ФОРМЫ БРОНИРОВАНИЯ
+========================================= */
+
+.booking-modal.is-closing {
+    animation: bookingDisappear .35s ease both;
+}
+
+    .booking-modal.is-closing::backdrop {
+        animation: bookingBackdropDisappear .35s ease both;
+    }
+
+/* Исчезновение формы */
+
+@keyframes bookingDisappear {
+
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(30px) scale(.96);
+    }
+}
+
+/* Исчезновение затемнения */
+
+@keyframes bookingBackdropDisappear {
+
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .booking-modal.is-closing,
+    .booking-modal.is-closing::backdrop {
+        animation: none;
+    }
+}

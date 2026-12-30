@@ -1,0 +1,525 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/webp" href="image/logo1.2.webp">
+    <title>МОСТ | О ресторане</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="navigation.css">
+    <link rel="stylesheet" href="logo.css">
+    <link rel="stylesheet" href="about_restaurant.css">
+
+    <script src="navigation.js" defer></script>
+    <script src="about_restaurant.js" defer></script>
+</head>
+
+<body class="about-page">
+
+    <!-- ХЕДЕР -->
+
+    <header class="header">
+
+        <a class="brand" href="index.html#goose" aria-label="На главную">
+            <img class="brand__logo" src="image/logo1.1.webp" alt="МОСТ">
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Открыть меню"
+                aria-controls="navigation"
+                aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="navigation" id="navigation">
+            <a href="index.html">Главная</a>
+            <a href="menu.html">Меню</a>
+            <a href="about_restaurant.html" aria-current="page">О ресторане</a>
+            <a href="reviews.html">Отзывы</a>
+            <a href="hours.html">Время работы</a>
+            <a href="delivery.html">Доставка</a>
+        </nav>
+
+        <div class="header__actions">
+
+            <a class="header__phone" href="tel:+78362481717">
+                +7 (8362) 48-17-17
+            </a>
+
+            <a class="button button--dark button--header"
+               href="index.html#booking">
+                Забронировать стол
+            </a>
+
+        </div>
+
+        <!-- Индикатор прокрутки страницы -->
+
+        <div class="about-reading" aria-hidden="true">
+            <span id="readingProgress"></span>
+        </div>
+
+    </header>
+
+    <main class="about-main" id="top">
+
+        <!-- =====================================
+             ПРИВЕТСТВЕННЫЙ БЛОК
+        ====================================== -->
+
+        <section class="about-hero about-shell">
+
+            <div class="about-hero-copy" data-reveal="left">
+
+                <p class="about-kicker">О РЕСТОРАНЕ</p>
+
+                <h1>
+                    Место, где<br>
+                    встречаются <em>истории</em>
+                </h1>
+
+                <p class="about-lead">
+                    МОСТ — пространство для живых встреч,
+                    любимых вкусов и моментов,
+                    которые хочется запомнить.
+                </p>
+
+                <a class="about-text-link" href="#history">
+                    Узнать нашу историю
+                    <span>↓</span>
+                </a>
+
+            </div>
+
+            <figure class="about-hero-photo" data-reveal="right">
+
+                <img src="image/о ресторане.png"
+                     alt="Интерьер ресторана"
+                     fetchpriority="high">
+
+            </figure>
+
+        </section>
+
+        <!-- =====================================
+             ИСТОРИЯ РЕСТОРАНА
+        ====================================== -->
+
+        <section class="about-history about-shell" id="history">
+
+            <div class="about-section-head" data-reveal="up">
+
+                <p class="about-kicker">НАША ИСТОРИЯ</p>
+
+                <h2>От идеи <em>до встречи</em></h2>
+
+                <p>
+                    Три главы о том, как рождается место,
+                    в которое хочется возвращаться.
+                </p>
+
+            </div>
+
+            <!-- ПЕРВЫЙ ЭТАП: текст слева -->
+
+            <article class="about-chapter">
+
+                <div class="chapter-copy" data-reveal="left">
+
+                    <span class="chapter-index">
+                        01 / ЗАДУМКА
+                    </span>
+
+                    <h3>
+                        Всё началось<br>
+                        с простой идеи
+                    </h3>
+
+                    <p>
+                        Мы хотели создать ресторан, где за одним
+                        столом встречаются разные поколения,
+                        друзья и люди, которые только знакомятся.
+                        Место, куда можно прийти без особого повода
+                        и почувствовать себя желанным гостем.
+                    </p>
+
+                    <p>
+                        Название «МОСТ» стало символом этой идеи:
+                        соединять людей, привычные вкусы
+                        и новые впечатления.
+                    </p>
+
+                </div>
+
+                <figure class="chapter-photo" data-reveal="right">
+
+                    <img src="image/начало.jpg"
+                         alt="Проектирование пространства"
+                         loading="lazy">
+
+                    <figcaption>
+                        С чего начинается история
+                    </figcaption>
+
+                </figure>
+
+            </article>
+
+            <!-- ВТОРОЙ ЭТАП: текст справа -->
+
+            <article class="about-chapter chapter-reverse">
+
+                <div class="chapter-copy" data-reveal="right">
+
+                    <span class="chapter-index">
+                        02 / ВОПЛОЩЕНИЕ
+                    </span>
+
+                    <h3>
+                        Внимание<br>
+                        к каждой детали
+                    </h3>
+
+                    <p>
+                        От первых эскизов интерьера до выбора посуды —
+                        мы искали баланс между характером пространства
+                        и домашним теплом. Пробовали сочетания
+                        материалов, света и текстур, чтобы каждая
+                        деталь была на своём месте.
+                    </p>
+
+                    <p>
+                        Параллельно формировалась команда кухни.
+                        Рецепты обсуждали, пробовали и дорабатывали,
+                        пока не находили именно тот вкус,
+                        который хотели предложить гостям.
+                    </p>
+
+                </div>
+
+                <figure class="chapter-photo" data-reveal="left">
+
+                    <img src="image/детали.png"
+                         alt="Работа команды кухни"
+                         loading="lazy">
+
+                    <figcaption>
+                        Работа над кухней и деталями
+                    </figcaption>
+
+                </figure>
+
+            </article>
+
+            <!-- ТРЕТИЙ ЭТАП: текст слева -->
+
+            <article class="about-chapter">
+
+                <div class="chapter-copy" data-reveal="left">
+
+                    <span class="chapter-index">
+                        03 / СЕГОДНЯ
+                    </span>
+
+                    <h3>
+                        Двери открыты.<br>
+                        История продолжается.
+                    </h3>
+
+                    <p>
+                        Теперь идея становится реальностью каждый день —
+                        в разговоре за столом, в аромате свежих блюд,
+                        в тёплом свете зала. Мы создаём атмосферу,
+                        в которой можно ненадолго забыть о суете.
+                    </p>
+
+                    <p>
+                        Главное в этой истории — наши гости.
+                        Именно они наполняют пространство
+                        новыми воспоминаниями.
+                    </p>
+
+                    <a class="about-text-link" href="menu.html">
+                        Познакомиться с меню
+                        <span>↗</span>
+                    </a>
+
+                </div>
+
+                <figure class="chapter-photo" data-reveal="right">
+
+                    <img src="image/атмосфера.png"
+                         alt="Атмосфера ресторана"
+                         loading="lazy">
+
+                    <figcaption>
+                        Место для ваших встреч
+                    </figcaption>
+
+                </figure>
+
+            </article>
+
+        </section>
+
+        <!-- =====================================
+             ФИЛОСОФИЯ РЕСТОРАНА
+        ====================================== -->
+
+        <section class="about-quote">
+
+            <div class="about-shell" data-reveal="up">
+
+                <span aria-hidden="true">“</span>
+
+                <blockquote>
+                    Хорошая кухня объединяет.<br>
+                    Тёплая атмосфера остаётся в памяти.
+                </blockquote>
+
+                <p>Философия МОСТ</p>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             ИНТЕРЕСНЫЕ ФАКТЫ
+             Временные демонстрационные данные
+        ====================================== -->
+
+        <section class="about-facts about-shell" id="facts">
+
+            <div class="about-section-head" data-reveal="up">
+
+                <p class="about-kicker">МАЛЕНЬКИЕ ДЕТАЛИ</p>
+
+                <h2>Знаете ли <em>вы?</em></h2>
+
+                <p>
+                    Нажмите на карточку, чтобы узнать больше.
+                </p>
+
+                <small class="about-demo-note">
+                    Демонстрационные факты
+                </small>
+
+            </div>
+
+            <div class="facts-grid" data-reveal="up">
+
+                <!-- ФАКТ 1 -->
+
+                <details class="fact">
+
+                    <summary>
+                        <span class="fact-number">4</span>
+                        <span class="fact-title">
+                            сезона — новые вкусы
+                        </span>
+                        <span class="fact-plus">+</span>
+                    </summary>
+
+                    <p>
+                        Каждый сезон вдохновляет команду
+                        на создание новых сочетаний,
+                        необычных блюд и интересных подач.
+                    </p>
+
+                </details>
+
+                <!-- ФАКТ 2 -->
+
+                <details class="fact">
+
+                    <summary>
+                        <span class="fact-number">12</span>
+                        <span class="fact-title">
+                            вариантов первого меню
+                        </span>
+                        <span class="fact-plus">+</span>
+                    </summary>
+
+                    <p>
+                        В нашей примерной истории команда
+                        пробовала разные сочетания продуктов,
+                        прежде чем выбрать финальную подборку.
+                    </p>
+
+                </details>
+
+                <!-- ФАКТ 3 -->
+
+                <details class="fact">
+
+                    <summary>
+                        <span class="fact-number">3</span>
+                        <span class="fact-title">
+                            источника вдохновения
+                        </span>
+                        <span class="fact-plus">+</span>
+                    </summary>
+
+                    <p>
+                        Город, люди и традиции — три темы,
+                        которые вдохновляют концепцию ресторана.
+                    </p>
+
+                </details>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             ФОТОГАЛЕРЕЯ
+        ====================================== -->
+
+        <section class="about-gallery about-shell" id="atmosphere">
+
+            <div class="about-section-head" data-reveal="up">
+
+                <p class="about-kicker">АТМОСФЕРА</p>
+
+                <h2>Рассмотрите <em>ближе</em></h2>
+
+                <p>
+                    Интерьер, кухня и детали —
+                    три стороны одного места.
+                </p>
+
+            </div>
+
+            <div class="gallery-stage"
+                 data-reveal="up"
+                 aria-label="Фотогалерея ресторана">
+
+                <!-- ФОТОГРАФИЯ 1 -->
+
+                <figure class="gallery-slide is-active"
+                        aria-hidden="false">
+
+                    <img src="image/интерьер.png"
+                         alt="Интерьер ресторана"
+                         loading="lazy">
+
+                    <figcaption>01 / Интерьер</figcaption>
+
+                </figure>
+
+                <!-- ФОТОГРАФИЯ 2 -->
+
+                <figure class="gallery-slide"
+                        aria-hidden="true">
+
+                    <img src="image/кухня.png"
+                         alt="Кухня ресторана"
+                         loading="lazy">
+
+                    <figcaption>02 / Кухня</figcaption>
+
+                </figure>
+
+                <!-- ФОТОГРАФИЯ 3 -->
+
+                <figure class="gallery-slide"
+                        aria-hidden="true">
+
+                    <img src="image/детали.png"
+                         alt="Детали ресторана"
+                         loading="lazy">
+
+                    <figcaption>03 / Детали</figcaption>
+
+                </figure>
+
+                <!-- УПРАВЛЕНИЕ ГАЛЕРЕЕЙ -->
+
+                <div class="gallery-controls">
+
+                    <button id="galleryPrev"
+                            type="button"
+                            aria-label="Предыдущая фотография">
+                        ←
+                    </button>
+
+                    <span id="galleryCount" aria-live="polite">
+                        01 / 03
+                    </span>
+
+                    <button id="galleryNext"
+                            type="button"
+                            aria-label="Следующая фотография">
+                        →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             ЗАКЛЮЧИТЕЛЬНЫЙ БЛОК
+        ====================================== -->
+
+        <section class="about-cta about-shell" data-reveal="up">
+
+            <p class="about-kicker">
+                СЛЕДУЮЩАЯ ГЛАВА — ВАША
+            </p>
+
+            <h2>До встречи <em>в МОСТ</em></h2>
+
+            <p>
+                Выберите любимое блюдо и приходите
+                за новыми впечатлениями.
+            </p>
+
+            <div class="about-cta-actions">
+
+                <a class="button button--dark" href="menu.html">
+                    Посмотреть меню
+                </a>
+
+                <a class="about-outline-button" href="index.html#booking" data-booking>
+                    Забронировать стол
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ФУТЕР -->
+
+    <footer class="footer">
+
+        <div class="footer__inner section-shell">
+
+            <a class="brand" href="index.html">
+                <img class="brand__logo" src="image/logo1.1.webp" alt="МОСТ">
+            </a>
+
+            <div class="footer__contact">
+
+                <a href="tel:+78362481717">
+                    +7 (8362) 48-17-17
+                </a>
+
+                <span>© 2026 МОСТ</span>
+
+            </div>
+
+        </div>
+
+    </footer>
+    <button class="scroll-to-top" id="scrollToTop"
+            type="button" aria-label="Вернуться наверх">
+    </button>
+</body>
+</html>

@@ -1,0 +1,619 @@
+﻿/* =====================================
+   ОСНОВНЫЕ НАСТРОЙКИ
+====================================== */
+
+.hours-page {
+    --hours-red: #b0273d;
+    --hours-black: #141414;
+    --hours-gray: #eeeeee;
+    --hours-line: #dfdfdf;
+    margin: 0;
+    background: #fff;
+    color: var(--hours-black);
+    font-family: "DM Sans", sans-serif;
+}
+
+.hours-main {
+    width: calc(100% - 48px);
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 130px 0 60px;
+    box-sizing: border-box;
+}
+
+    .hours-main * {
+        box-sizing: border-box;
+    }
+
+
+/* =====================================
+   ЗАГОЛОВОК
+====================================== */
+
+.hours-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.hours-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: var(--hours-red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+    .hours-kicker span {
+        display: block;
+        width: 35px;
+        height: 1px;
+        background: var(--hours-red);
+    }
+
+.hours-heading h1 {
+    margin: 19px 0 12px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(42px, 5vw, 72px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+    .hours-heading h1 em,
+    .hours-ending h2 em {
+        color: var(--hours-red);
+        font-style: italic;
+    }
+
+.hours-heading p {
+    margin: 0;
+    color: #777;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =====================================
+   ПАНЕЛЬ ТЕКУЩЕГО СТАТУСА
+====================================== */
+
+.hours-status-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 35px 45px;
+    margin-bottom: 25px;
+    background: #f5f5f5;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+}
+
+.hours-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 13px;
+    background: #e8e8e8;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+    .hours-status-badge.is-open {
+        color: #328354;
+        background: #e3f0e7;
+    }
+
+    .hours-status-badge.is-closed {
+        color: var(--hours-red);
+        background: #f7e5e8;
+    }
+
+.hours-status-dot {
+    position: relative;
+    display: block;
+    width: 8px;
+    height: 8px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.hours-status-badge.is-open .hours-status-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    animation: hoursPulse 2s infinite;
+}
+
+@keyframes hoursPulse {
+
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(3);
+    }
+}
+
+.hours-status-info h2 {
+    margin: 16px 0 8px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.hours-status-info p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   ЧАСЫ
+====================================== */
+
+.hours-clock {
+    min-width: 255px;
+    padding-left: 35px;
+    border-left: 1px solid #d8d8d8;
+    text-align: center;
+}
+
+.hours-clock-label {
+    color: #777;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.hours-clock-value {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 2px;
+    margin: 8px 0;
+    font-size: 56px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -3px;
+}
+
+.hours-clock-colon {
+    color: var(--hours-red);
+}
+
+.hours-clock-seconds {
+    margin-left: 7px;
+    color: var(--hours-red);
+    font-size: 21px;
+    letter-spacing: 0;
+}
+
+.hours-clock-date {
+    color: #777;
+    font-size: 13px;
+}
+
+
+/* =====================================
+   СЕТКА
+====================================== */
+
+.hours-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 25px;
+}
+
+.hours-schedule,
+.hours-info-card {
+    padding: 30px;
+    background: #fff;
+    border: 1px solid var(--hours-line);
+    border-radius: 12px;
+}
+
+
+/* =====================================
+   РАСПИСАНИЕ
+====================================== */
+
+.hours-block-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+    .hours-block-heading h2 {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 27px;
+        font-weight: 500;
+    }
+
+    .hours-block-heading > span {
+        color: var(--hours-red);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+    }
+
+.hours-schedule-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 14px;
+    border-bottom: 1px solid #ededed;
+    font-size: 14px;
+    transition: background .3s ease, color .3s ease;
+}
+
+    .hours-schedule-row:hover {
+        background: #f7f7f7;
+    }
+
+    .hours-schedule-row strong {
+        grid-column: 3;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .hours-schedule-row.is-today {
+        background: #f9edef;
+        border-bottom-color: transparent;
+        border-radius: 7px;
+        color: var(--hours-red);
+        font-weight: 600;
+    }
+
+.hours-today-label {
+    display: none;
+    padding: 4px 8px;
+    color: #fff;
+    background: var(--hours-red);
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.hours-schedule-row.is-today .hours-today-label {
+    display: inline-block;
+}
+
+.hours-schedule-note {
+    margin: 20px 0 0;
+    color: #888;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   ИНФОРМАЦИОННЫЕ КАРТОЧКИ
+====================================== */
+
+.hours-side {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.hours-info-card {
+    flex: 1;
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+    .hours-info-card:hover {
+        transform: translateY(-3px);
+        border-color: #ccc;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, .05);
+    }
+
+.hours-card-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 15px;
+    background: #f8ecef;
+    color: var(--hours-red);
+    border-radius: 50%;
+}
+
+    .hours-card-icon svg {
+        width: 21px;
+        height: 21px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+.hours-info-card h3 {
+    margin: 0 0 10px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.hours-info-card p {
+    margin: 0 0 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #777;
+}
+
+
+/* =====================================
+   КНОПКА БРОНИРОВАНИЯ
+====================================== */
+
+.hours-booking-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid var(--hours-red);
+    border-radius: 6px;
+    background: var(--hours-red);
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .3s ease, border-color .3s ease, color .3s ease;
+}
+
+    .hours-booking-button:hover {
+        background: #141414;
+        border-color: #141414;
+    }
+
+    .hours-booking-button span {
+        font-size: 18px;
+        transition: transform .3s ease;
+    }
+
+    .hours-booking-button:hover span {
+        transform: translate(3px, -3px);
+    }
+
+
+/* =====================================
+   КОНТАКТЫ
+====================================== */
+
+.hours-phone {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--hours-black);
+    font-size: 25px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+    .hours-phone:hover {
+        color: var(--hours-red);
+    }
+
+.hours-text-link {
+    color: var(--hours-red);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+    .hours-text-link:hover {
+        text-decoration: underline;
+    }
+
+
+/* =====================================
+   ПРЕДУПРЕЖДЕНИЕ
+====================================== */
+
+.hours-notice {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 25px;
+    padding: 20px 25px;
+    background: #f8f8f8;
+    border-radius: 8px;
+    border-left: 3px solid var(--hours-red);
+}
+
+.hours-notice-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--hours-red);
+    border-radius: 50%;
+    color: var(--hours-red);
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+.hours-notice p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =====================================
+   ЗАВЕРШЕНИЕ СТРАНИЦЫ
+====================================== */
+
+.hours-ending {
+    position: relative;
+    isolation: isolate;
+    margin-top: 45px;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+    .hours-ending::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient( to right, transparent 0%, #eeeeee 30%, #eeeeee 70%, transparent 100% );
+        pointer-events: none;
+    }
+
+.hours-ending-line {
+    display: block;
+    width: 50px;
+    height: 1px;
+    margin: 0 auto 20px;
+    background: var(--hours-red);
+}
+
+.hours-ending h2 {
+    margin: 0 0 20px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(25px, 3vw, 42px);
+    font-weight: 500;
+}
+
+.hours-ending a {
+    color: var(--hours-red);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+    .hours-ending a:hover {
+        color: #141414;
+    }
+
+
+/* =====================================
+   АНИМАЦИЯ ПОЯВЛЕНИЯ
+====================================== */
+
+.hours-animation-ready .hours-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+    .hours-animation-ready .hours-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+
+/* =====================================
+   АДАПТАЦИЯ
+====================================== */
+
+@media (max-width: 850px) {
+
+    .hours-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hours-status-panel {
+        padding: 25px;
+    }
+
+    .hours-main {
+        padding-top: 115px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .hours-main {
+        width: calc(100% - 30px);
+        padding-top: 110px;
+        padding-bottom: 35px;
+    }
+
+    .hours-heading {
+        margin-bottom: 30px;
+    }
+
+    .hours-status-panel {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 25px;
+        padding: 25px;
+        text-align: center;
+    }
+
+    .hours-clock {
+        min-width: 0;
+        padding-top: 20px;
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid #d8d8d8;
+    }
+
+    .hours-schedule,
+    .hours-info-card {
+        padding: 20px;
+    }
+
+    .hours-block-heading h2 {
+        font-size: 23px;
+    }
+
+    .hours-schedule-row {
+        gap: 6px;
+        padding: 13px 8px;
+        font-size: 12px;
+    }
+
+        .hours-schedule-row strong {
+            font-size: 11px;
+        }
+
+    .hours-today-label {
+        padding: 4px;
+        font-size: 9px;
+    }
+
+    .hours-ending {
+        margin-top: 30px;
+        padding: 35px 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hours-main *,
+    .hours-main *::after,
+    .hours-main *::before {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .hours-animation-ready .hours-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}

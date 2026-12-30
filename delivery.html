@@ -1,0 +1,766 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/webp" href="image/logo1.2.webp">
+    <title>МОСТ | Доставка</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="navigation.css">
+    <link rel="stylesheet" href="delivery.css">
+
+    <script src="navigation.js" defer></script>
+    <script src="delivery.js" defer></script>
+</head>
+<body class="delivery-page">
+
+    <header class="header">
+        <a class="brand" href="index.html#goose">
+            <img class="brand__logo" src="image/logo1.1.webp" alt="МОСТ">
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" type="button"
+                aria-label="Открыть меню" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="navigation" id="navigation">
+            <a href="index.html">Главная</a>
+            <a href="menu.html">Меню</a>
+            <a href="about_restaurant.html">О ресторане</a>
+            <a href="reviews.html">Отзывы</a>
+            <a href="hours.html">Время работы</a>
+            <a href="delivery.html">Доставка</a>
+        </nav>
+
+        <div class="header__actions">
+            <a class="header__phone" href="tel:+78362481717">
+                +7 (8362) 48-17-17
+            </a>
+            <a class="button button--dark button--header" href="index.html#booking">
+                Забронировать стол
+            </a>
+        </div>
+    </header>
+
+    <main class="delivery-main">
+
+        <section class="delivery-hero">
+            <div class="delivery-hero-copy">
+                <p class="delivery-kicker">ДОСТАВКА И САМОВЫВОЗ</p>
+
+                <h1>Любимые блюда<br><em>у вас дома</em></h1>
+
+                <p class="delivery-description">
+                    Наслаждайтесь ресторанной кухней
+                    в любом удобном для вас месте.
+                    Выбирайте любимые блюда,
+                    а остальное предоставьте нам.
+                </p>
+
+                <a class="delivery-primary" href="#deliveryCatalog">
+                    Перейти к заказу &darr;
+                </a>
+            </div>
+
+            <div class="delivery-hero-image">
+                <img src="image/блюда_дома.png" alt="Блюда ресторанной кухни">
+            </div>
+        </section>
+
+        <section class="delivery-benefits">
+
+            <div class="delivery-benefit">
+                <span class="benefit-icon">&#9201;</span>
+                <div>
+                    <strong>45–60 минут</strong>
+                    <p>Примерное время доставки</p>
+                </div>
+            </div>
+
+            <div class="delivery-benefit">
+                <span class="benefit-icon">&#8381;</span>
+                <div>
+                    <strong>От 1 000 ₽</strong>
+                    <p>Минимальный заказ</p>
+                </div>
+            </div>
+
+            <div class="delivery-benefit">
+                <span class="benefit-icon">&#10003;</span>
+                <div>
+                    <strong>От 2 000 ₽</strong>
+                    <p>Бесплатная доставка</p>
+                </div>
+            </div>
+
+            <div class="delivery-benefit">
+                <span class="benefit-icon">&#9825;</span>
+                <div>
+                    <strong>Самовывоз</strong>
+                    <p>Без стоимости доставки</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="delivery-shop" id="deliveryCatalog">
+
+            <div class="delivery-section-heading">
+                <p class="delivery-kicker">СОБЕРИТЕ СВОЙ ЗАКАЗ</p>
+                <h2>Выберите <em>любимое</em></h2>
+            </div>
+
+            <div class="delivery-layout">
+
+                <div class="delivery-products">
+
+                    <div class="delivery-categories">
+
+                        <button class="category-button active"
+                                type="button" data-category="all">
+                            Все блюда
+                        </button>
+
+                        <button class="category-button"
+                                type="button" data-category="salads">
+                            Закуски и салаты
+                        </button>
+
+                        <button class="category-button"
+                                type="button" data-category="burgers">
+                            Бургеры
+                        </button>
+
+                        <button class="category-button"
+                                type="button" data-category="hot">
+                            Основные блюда
+                        </button>
+
+                        <button class="category-button"
+                                type="button" data-category="desserts">
+                            Десерты
+                        </button>
+
+                        <button class="category-button"
+                                type="button" data-category="drinks">
+                            Безалкогольные напитки
+                        </button>
+
+                    </div>
+
+                    <div class="delivery-tools">
+
+                        <input type="search"
+                               id="deliverySearch"
+                               class="delivery-search"
+                               placeholder="Найти блюдо..."
+                               aria-label="Поиск блюда">
+
+                        <select id="deliverySort"
+                                class="delivery-sort"
+                                aria-label="Сортировка">
+                            <option value="default">По умолчанию</option>
+                            <option value="cheap">Сначала дешевле</option>
+                            <option value="expensive">Сначала дороже</option>
+                        </select>
+
+                    </div>
+
+                    <p class="delivery-results">
+                        Найдено блюд:
+                        <span id="deliveryResults">0</span>
+                    </p>
+
+                    <div class="delivery-grid" id="deliveryGrid"></div>
+
+                </div>
+
+                <aside class="delivery-cart" id="deliveryCart">
+
+                    <div class="cart-header">
+                        <h3>Ваш заказ</h3>
+                        <span class="cart-counter" id="cartCounter">0</span>
+                    </div>
+
+                    <div class="delivery-method">
+
+                        <button class="method-button active"
+                                data-method="delivery"
+                                aria-pressed="true">
+                            Доставка
+                        </button>
+
+                        <button class="method-button"
+                                data-method="pickup"
+                                aria-pressed="false">
+                            Самовывоз
+                        </button>
+
+                    </div>
+
+                    <div class="cart-items" id="cartItems"></div>
+
+                    <button class="cart-clear" id="cartClear" type="button">
+                        Очистить корзину
+                    </button>
+
+                    <div class="cart-progress" id="cartProgress">
+                        <p id="cartProgressText"></p>
+                        <div class="cart-progress-track">
+                            <span id="cartProgressLine"></span>
+                        </div>
+                    </div>
+
+                    <div class="cart-summary">
+
+                        <div class="cart-summary-row">
+                            <span>Стоимость блюд</span>
+                            <strong id="cartSubtotal">0 ₽</strong>
+                        </div>
+
+                        <div class="cart-summary-row">
+                            <span>Доставка</span>
+                            <strong id="cartDelivery">0 ₽</strong>
+                        </div>
+
+                        <div class="cart-total">
+                            <span>Итого</span>
+                            <strong id="cartTotal">0 ₽</strong>
+                        </div>
+
+                    </div>
+
+                    <button class="delivery-primary checkout-button"
+                            id="checkoutButton" type="button" disabled>
+                        Оформить заказ
+                    </button>
+
+                    <p class="cart-hint" id="cartHint"></p>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+        <section class="delivery-process">
+
+            <p class="delivery-kicker">ВСЁ ПРОСТО</p>
+            <h2>От кухни <em>до вашего стола</em></h2>
+
+            <div class="delivery-process-grid">
+
+                <article>
+                    <span>01</span>
+                    <h3>Выбираете</h3>
+                    <p>Добавляете любимые блюда и формируете свой заказ.</p>
+                </article>
+
+                <article>
+                    <span>02</span>
+                    <h3>Готовим</h3>
+                    <p>Команда кухни готовит и аккуратно упаковывает блюда.</p>
+                </article>
+
+                <article>
+                    <span>03</span>
+                    <h3>Получаете</h3>
+                    <p>Забираете заказ самостоятельно или получаете его с доставкой.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <template id="dishTemplate">
+
+        <article class="delivery-dish">
+
+            <button type="button"
+                    class="delivery-dish-image"
+                    data-action="details"
+                    aria-label="Подробнее о блюде">
+                <img src="" alt="" loading="lazy">
+            </button>
+
+            <div class="delivery-dish-content">
+
+                <span class="delivery-dish-weight"></span>
+
+                <h3 class="delivery-dish-name"></h3>
+
+                <p class="delivery-dish-description"></p>
+
+                <button class="dish-details-link"
+                        type="button"
+                        data-action="details">
+                    Подробнее &nearr;
+                </button>
+
+                <div class="delivery-dish-bottom">
+
+                    <strong class="delivery-dish-price"></strong>
+
+                    <div class="quantity-control">
+
+                        <button data-action="minus"
+                                type="button"
+                                aria-label="Уменьшить количество">
+                            &minus;
+                        </button>
+
+                        <span class="dish-quantity">0</span>
+
+                        <button data-action="plus"
+                                type="button"
+                                aria-label="Добавить блюдо">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </template>
+
+    <dialog class="delivery-modal"
+            id="dishDetailsModal"
+            aria-labelledby="detailsName">
+
+        <button class="delivery-modal-close"
+                type="button" data-close aria-label="Закрыть">
+            &times;
+        </button>
+
+        <img class="details-image" id="detailsImage" src="" alt="">
+
+        <div class="details-body">
+
+            <span class="details-weight" id="detailsWeight"></span>
+
+            <h2 id="detailsName"></h2>
+
+            <p id="detailsDescription"></p>
+
+            <h3>Состав блюда</h3>
+
+            <p id="detailsComposition"></p>
+
+            <div class="details-bottom">
+
+                <strong id="detailsPrice"></strong>
+
+                <button class="delivery-primary"
+                        id="detailsAdd" type="button">
+                    Добавить в корзину
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <dialog class="delivery-modal checkout-modal"
+            id="checkoutModal"
+            aria-labelledby="checkoutTitle">
+
+        <button class="delivery-modal-close"
+                type="button" data-close aria-label="Закрыть">
+            &times;
+        </button>
+
+        <div class="checkout-heading">
+            <p class="delivery-kicker">МОСТ</p>
+            <h2 id="checkoutTitle">Оформление заказа</h2>
+            <p id="checkoutMethod"></p>
+        </div>
+
+        <form class="checkout-form" id="checkoutForm">
+
+            <label>
+                Ваше имя
+                <input type="text"
+                       name="customer"
+                       placeholder="Введите имя"
+                       autocomplete="given-name"
+                       required>
+            </label>
+
+            <label>
+                Номер телефона
+                <input type="tel"
+                       name="phone"
+                       placeholder="+7 (___) ___-__-__"
+                       autocomplete="tel"
+                       required>
+            </label>
+
+            <div id="addressFields" class="address-fields">
+
+                <label>
+                    Адрес доставки
+                    <input type="text"
+                           id="checkoutAddress"
+                           name="address"
+                           placeholder="Улица, дом">
+                </label>
+
+                <div class="address-small-fields">
+
+                    <label>
+                        Квартира
+                        <input type="text" name="apartment">
+                    </label>
+
+                    <label>
+                        Подъезд
+                        <input type="text" name="entrance">
+                    </label>
+
+                    <label>
+                        Этаж
+                        <input type="text" name="floor">
+                    </label>
+
+                </div>
+
+            </div>
+
+            <label>
+                Время получения
+
+                <select id="checkoutSchedule" name="schedule">
+                    <option value="now">Как можно скорее</option>
+                    <option value="later">К определённому времени</option>
+                </select>
+            </label>
+
+            <div class="checkout-date-time" id="checkoutDateTime" hidden>
+
+                <label>
+                    Дата
+                    <input type="date" id="orderDate">
+                </label>
+
+                <label>
+                    Время
+                    <input type="time" id="orderTime">
+                </label>
+
+            </div>
+
+            <label>
+                Количество комплектов приборов
+                <input type="number" name="cutlery"
+                       value="0" min="0" max="30" step="1">
+            </label>
+
+            <label>
+                Комментарий к заказу
+                <textarea name="comment" rows="3"
+                          placeholder="Дополнительные пожелания..."></textarea>
+            </label>
+
+            <div class="cart-total">
+                <span>Итого к оплате</span>
+                <strong id="checkoutTotal">0 ₽</strong>
+            </div>
+
+            <button class="delivery-primary" type="submit">
+                Проверить заказ
+            </button>
+
+            <p id="checkoutStatus" class="checkout-status" role="status"></p>
+
+        </form>
+
+    </dialog>
+
+    <button class="mobile-cart-button"
+            id="mobileCartButton" type="button" hidden>
+        <span>Ваш заказ</span>
+        <strong id="mobileCartTotal">0 ₽</strong>
+    </button>
+
+    <footer class="footer">
+        <div class="footer__inner section-shell">
+            <a class="brand" href="index.html">
+                <img class="brand__logo" src="image/logo1.1.webp" alt="МОСТ">
+            </a>
+
+            <div class="footer__contact">
+                <a href="tel:+78362481717">+7 (8362) 48-17-17</a>
+                <span>© 2026 МОСТ</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- База блюд из меню ресторана -->
+
+    <script type="application/json" id="deliveryData">
+        [
+            {
+                "id": 101,
+                "category": "salads",
+                "name": "Греческий салат",
+                "weight": "250 г",
+                "price": 590,
+                "description": "Свежие овощи, нежный сыр фета, маслины и ароматная заправка с оливковым маслом.",
+                "composition": "Помидоры, огурцы, перец, салат романо",
+                "image": "image/греческий.png"
+            },
+            {
+                "id": 102,
+                "category": "salads",
+                "name": "Цезарь с курицей",
+                "weight": "280 г",
+                "price": 590,
+                "description": "Сочное куриное филе, хрустящие листья салата, золотистые гренки, пармезан и классический соус «Цезарь».",
+                "composition": "Курица, салат романо, пармезан, соус цезарь.",
+                "image": "image/цезарь с курицей.png"
+            },
+            {
+                "id": 103,
+                "category": "salads",
+                "name": "Цезарь с креветкой",
+                "weight": "180 г",
+                "price": 720,
+                "description": "Нежные креветки, свежие листья салата, хрустящие гренки, пармезан и ароматный соус «Цезарь».",
+                "composition": "Креветки, салат романо, пармезан, соус цезарь.",
+                "image": "image/цезарь с креветкой.png"
+            },
+            {
+                "id": 104,
+                "category": "salads",
+                "name": "Брускетта с лососем, сыром и авокадо",
+                "weight": "150 г",
+                "price": 790,
+                "description": "Брускетта с лососем, сыром и авокадо. Идеальная закуска.",
+                "composition": "Хлеб, лосось, сливочный сыр, авокадо.",
+                "image": "image/брускетта.png"
+            },
+            {
+                "id": 105,
+                "category": "salads",
+                "name": "Салат из свеклы с сыром сиртаки",
+                "weight": "170 г",
+                "price": 390,
+                "description": "Салат из свёклы с сыром сиртаки — сладкая свёкла, сливочный сыр и свежая зелень. Ярко и полезно.",
+                "composition": "Свёкла, сыр сиртаки, зелень, оливковое масло.",
+                "image": "image/свекла.png"
+            },
+            {
+                "id": 106,
+                "category": "burgers",
+                "name": "Вишнёвый бургер",
+                "weight": "350 г",
+                "price": 790,
+                "description": "Сочная котлета с пикантной вишнёвой ноткой в тёмной булочке.",
+                "composition": "Булочка, говяжья котлета, вишнёвый соус, сыр, салат, лук.",
+                "image": "image/вишневый бургер.png"
+            },
+            {
+                "id": 107,
+                "category": "burgers",
+                "name": "Грибной бургер",
+                "weight": "300 г",
+                "price": 790,
+                "description": "Сочная котлета с шампиньонами и сыром в мягкой булочке.",
+                "composition": "Булочка, говяжья котлета, шампиньоны, сыр, салат, соус.",
+                "image": "image/грибной бургер.png"
+            },
+            {
+                "id": 108,
+                "category": "burgers",
+                "name": "Вагю бургер",
+                "weight": "450 г",
+                "price": 790,
+                "description": "Сочный бургер из мраморной говядины вагю с сыром и свежими овощами в мягкой булочке.",
+                "composition": "Мраморная говядина вагю, сыр, салат, соус в мягкой булочке.",
+                "image": "image/вагю.png"
+            },
+            {
+                "id": 109,
+                "category": "burgers",
+                "name": "Слоу бургер",
+                "weight": "320 г",
+                "price": 790,
+                "description": "Томлёная говядина с карамелизованным луком и сыром в мягкой булочке.",
+                "composition": "Булочка, томлёная говядина, карамелизованный лук, сыр, соус.",
+                "image": "image/слоу.png"
+            },
+            {
+                "id": 110,
+                "category": "burgers",
+                "name": "Демиглас",
+                "weight": "280 г",
+                "price": 790,
+                "description": "Сочная котлета с насыщенным соусом демиглас и сыром в мягкой булочке.",
+                "composition": "Булочка, говяжья котлета, соус демиглас, сыр, салат, лук.",
+                "image": "image/демиглас.png"
+            },
+            {
+                "id": 111,
+                "category": "hot",
+                "name": "Говяжьи щёчки с картофельным пюре и соусом демиглас",
+                "weight": "350 г",
+                "price": 890,
+                "description": "Сочное мясо прожарки medium rare.",
+                "composition": "Говяжьи щёчки, картофель, сливочное масло, молоко, соус демиглас.",
+                "image": "image/говядина.png"
+            },
+            {
+                "id": 112,
+                "category": "hot",
+                "name": "Паста Карбонара с гуанчале, сливочным соусом и пармезаном",
+                "weight": "300 г",
+                "price": 650,
+                "description": "Классическая итальянская паста.",
+                "composition": "Спагетти, бекон, сливки, пармезан",
+                "image": "image/карбонара.png"
+            },
+            {
+                "id": 113,
+                "category": "hot",
+                "name": "Паста 5 сыров в сливочном соусе с пармезаном",
+                "weight": "450 г",
+                "price": 720,
+                "description": "Паста 5 сыров в сливочном соусе с пармезаном. — сливочная паста с пармезаном, горгонзолой, моцареллой, чеддером и эмменталем. Насыщенно и ароматно.",
+                "composition": "Паста, пармезан, горгонзола, моцарелла, чеддер, эмменталь.",
+                "image": "image/5 сыров.png"
+            },
+            {
+                "id": 114,
+                "category": "hot",
+                "name": "Чёрные спагетти с креветкой в сливочном соусе",
+                "weight": "320 г",
+                "price": 790,
+                "description": "Нежная паста с морепродуктами и сливочной ноткой.",
+                "composition": "Чёрные спагетти, креветки, сливки, чеснок, пармезан.",
+                "image": "image/черные спагетти.png"
+            },
+            {
+                "id": 115,
+                "category": "hot",
+                "name": "Филе мурманского лосося на гриле",
+                "weight": "280 г",
+                "price": 1200,
+                "description": "Филе мурманского лосося — нежная рыба с насыщенным вкусом, идеальна для запекания и гриля.",
+                "composition": "Филе лосося, оливковое масло, лимон, соль, перец.",
+                "image": "image/филе лосося.png"
+            },
+            {
+                "id": 116,
+                "category": "desserts",
+                "name": "Брауни с кешью и сливочным кремом",
+                "weight": "150 г",
+                "price": 490,
+                "description": "Шоколадный десерт с ореховой ноткой и нежным кремом.",
+                "composition": "Шоколад, сливочное масло, яйца, сахар, мука, кешью, сливки.",
+                "image": "image/брауни.png"
+            },
+            {
+                "id": 117,
+                "category": "desserts",
+                "name": "Чизкейк «Джокер» с фисташкой",
+                "weight": "180 г",
+                "price": 590,
+                "description": "Авторский десерт на основе сливочного сыра с насыщенной фисташковой ноткой и бархатистой текстурой.",
+                "composition": "Сливочный сыр, сливки, сахар, яйца, фисташка, печенье, сливочное масло.",
+                "image": "image/чизкейк.png"
+            },
+            {
+                "id": 118,
+                "category": "desserts",
+                "name": "«Павлова» с лимонным курдом",
+                "weight": "200 г",
+                "price": 590,
+                "description": "Воздушная меренга с хрустящей корочкой, нежным лимонным курдом и сливочным кремом.",
+                "composition": "Меренга (белки, сахар), сливки, лимонный курд (лимон, сахар, яйца, масло).",
+                "image": "image/павлова.png"
+            },
+            {
+                "id": 119,
+                "category": "desserts",
+                "name": "Мороженое (1 шарик)",
+                "weight": "160 г",
+                "price": 210,
+                "description": "Классическое мороженое МОСТ (в ассортименте).",
+                "composition": "Молоко, сливки, сахар, яичный желток, ваниль.",
+                "image": "image/мороженое.png"
+            },
+            {
+                "id": 120,
+                "category": "desserts",
+                "name": "Шоколадный фондан",
+                "weight": "140 г",
+                "price": 480,
+                "description": "Горячий шоколадный кекс с жидким центром.",
+                "composition": "Черный шоколад, масло, мука, яйца, мороженое",
+                "image": "image/фондан.png"
+            },
+            {
+                "id": 121,
+                "category": "drinks",
+                "name": "Морс домашний",
+                "weight": "200 г",
+                "price": 80,
+                "description": "Освежающий ягодный напиток с лёгкой кислинкой.",
+                "composition": "Брусника, вода, сахар.",
+                "image": "image/морс.png"
+            },
+            {
+                "id": 122,
+                "category": "drinks",
+                "name": "Молочный коктейль",
+                "weight": "160 г",
+                "price": 350,
+                "description": "Бархатистый сливочный напиток на основе молока и мороженого с тонкой ванильной ноткой.",
+                "composition": "Состав уточняется.",
+                "image": "image/коктейль.png"
+            },
+            {
+                "id": 123,
+                "category": "drinks",
+                "name": "Какао",
+                "weight": "140 г",
+                "price": 260,
+                "description": "Согревающий шоколадный напиток с бархатистой текстурой.",
+                "composition": "Молоко, какао, сахар.",
+                "image": "image/какао.png"
+            }
+        ]
+    </script>
+
+    <script type="application/json" id="deliveryLabels">
+        {
+            "empty": "Ваша корзина пока пуста",
+            "notFound": "По вашему запросу ничего не найдено",
+            "free": "Бесплатная доставка доступна",
+            "remaining": "До бесплатной доставки осталось",
+            "minimum": "До минимального заказа осталось",
+            "pickup": "Самовывоз",
+            "delivery": "Доставка",
+            "added": "Добавлено",
+            "remove": "Удалить блюдо",
+            "plus": "Увеличить количество",
+            "minus": "Уменьшить количество",
+            "invalidPhone": "Укажите корректный номер телефона",
+            "invalidTime": "Выберите дату и время в будущем",
+            "success": "Заказ проверен. Данные никуда не отправлены."
+        }
+    </script>
+
+</body>
+</html>

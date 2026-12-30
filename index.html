@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/webp" href="image/logo1.2.webp">
+    <meta name="description"
+          content="Ресторан — сезонные блюда, атмосфера и бронирование столов.">
+
+    <title>Ресторан | Главная</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="navigation.css">
+
+    <script src="script.js" defer></script>
+    <script src="navigation.js" defer></script>
+    <link rel="stylesheet" href="goose.css">
+    <script src="goose.js" defer></script>
+</head>
+
+<body>
+
+    <!-- =====================================
+         ПРИВЕТСТВЕННАЯ ЗАСТАВКА
+    ====================================== -->
+
+    <div class="intro"
+         id="intro"
+         aria-label="Заставка ресторана">
+
+        <div class="intro__brand">
+
+            <div class="intro__mark">
+                <img src="image/logo1.1.webp" alt="МОСТ">
+            </div>
+
+            <div class="intro__name">
+                RESTAURANT
+            </div>
+
+            <div class="intro__caption">
+                ВКУС • АТМОСФЕРА • ВПЕЧАТЛЕНИЯ
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- БОКОВЫЕ ФОТОГРАФИИ -->
+
+    <div class="side-photo side-photo--left"
+         aria-hidden="true">
+    </div>
+
+    <div class="side-photo side-photo--right"
+         aria-hidden="true">
+    </div>
+
+
+    <!-- =====================================
+         ХЕДЕР
+    ====================================== -->
+
+    <header class="header">
+
+        <a class="brand" href="index.html#goose" aria-label="На главную">
+
+            <img class="brand__logo"
+                 src="image/logo1.1.webp"
+                 alt="МОСТ">
+
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Открыть меню"
+                aria-expanded="false">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <nav class="navigation" id="navigation">
+
+            <a href="index.html">Главная</a>
+            <a href="menu.html">Меню</a>
+            <a href="about_restaurant.html">О ресторане</a>
+            <a href="reviews.html">Отзывы</a>
+            <a href="hours.html">Время работы</a>
+            <a href="delivery.html">Доставка</a>
+
+        </nav>
+
+        <div class="header__actions">
+
+            <a class="header__phone"
+               href="tel:+78362481717">
+
+                +7 (8362) 48-17-17
+
+            </a>
+
+            <a class="button button--dark button--header"
+               href="#booking">
+
+                Забронировать стол
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         ОСНОВНОЕ СОДЕРЖАНИЕ
+    ====================================== -->
+
+    <main id="top" class="page">
+
+
+        <!-- ХИТЫ СЕЗОНА -->
+
+        <section class="hero section-shell" id="menu">
+
+            <div class="section-kicker">
+                <span></span>
+                ВКУС СЕЗОНА
+                <span></span>
+            </div>
+
+            <h1 class="section-title">
+                Хиты <em>сезона</em>
+            </h1>
+
+            <p class="section-subtitle">
+                То, ради чего хочется возвращаться
+            </p>
+
+            <div class="dish-slider"
+                 aria-label="Сезонные блюда">
+
+                <button class="slider-arrow slider-arrow--prev"
+                        id="prevDish"
+                        aria-label="Предыдущее блюдо">
+
+                    <span>←</span>
+
+                </button>
+
+                <div class="dish-track-window">
+
+                    <div class="dish-track" id="dishTrack">
+
+                        <!-- Карточки создаются из массива в script.js -->
+
+                    </div>
+
+                </div>
+
+                <button class="slider-arrow slider-arrow--next"
+                        id="nextDish"
+                        aria-label="Следующее блюдо">
+
+                    <span>→</span>
+
+                </button>
+
+            </div>
+
+            <div class="slider-bottom">
+
+                <span class="slider-counter"
+                      id="sliderCounter">
+
+                    01 / 04
+
+                </span>
+
+                <div class="slider-progress">
+
+                    <span id="sliderProgress"></span>
+
+                </div>
+
+                <span class="slider-hint">
+
+                    ЛИСТАЙТЕ, ЧТОБЫ УЗНАТЬ БОЛЬШЕ
+
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             НАША ИСТОРИЯ
+        ====================================== -->
+
+        <section class="about section-shell" id="about">
+
+            <div class="about__copy">
+
+                <div class="section-kicker section-kicker--left">
+
+                    НАША ИСТОРИЯ
+
+                </div>
+
+                <h2 class="section-title section-title--left">
+
+                    Место, где<br>
+                    встречаются <em>вкусы</em>
+
+                </h2>
+
+                <p>
+                    Мы открыли двери нашего ресторана,
+                    чтобы создать место, в котором вкусная
+                    еда становится частью особенных моментов.
+                    Здесь встречаются близкие, проходят долгие
+                    разговоры и рождаются новые традиции.
+                </p>
+
+                <p>
+                    Мы рады видеть каждого: тех, кто заглянул
+                    на обед, отмечает важное событие или просто
+                    хочет провести вечер в приятной атмосфере.
+                    В основе нашей кухни — качественные продукты,
+                    внимание к деталям и любовь к своему делу.
+                </p>
+
+                <a class="text-link" href="#booking">
+
+                    Познакомиться с нами <span>↗</span>
+
+                </a>
+
+            </div>
+
+            <figure class="about__photo">
+
+                <img src="image/1.jpg"alt="Интерьер ресторана во время открытия">
+
+                <figcaption>
+
+                    <span>01</span>
+                    ИСТОРИЯ НАЧИНАЕТСЯ С ВАС
+
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+
+        <!-- =====================================
+             ИНФОРМАЦИЯ О РЕСТОРАНЕ
+        ====================================== -->
+
+        <section class="details section-shell" id="hours">
+
+            <div class="detail-item">
+
+                <h3>Время работы</h3>
+
+                <p>
+                    Понедельник — четверг и воскресенье<br>
+                    12:00 — 23:00
+                </p>
+
+                <p>
+                    Пятница — суббота<br>
+                    12:00 — 01:00
+                </p>
+
+            </div>
+
+            <div class="detail-item" id="booking">
+
+                <h3>Бронирование</h3>
+
+                <p>
+                    +7 (8362) 48-17-17<br>
+                    Позвоните нам, чтобы выбрать стол
+                </p>
+
+            </div>
+
+            <div class="detail-item" id="team">
+
+                <h3>Наша команда</h3>
+
+                <p>
+                    Люди, которые каждый день<br>
+                    создают атмосферу
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             КАРТА
+        ====================================== -->
+
+        <section class="map-section section-shell">
+
+            <div class="section-kicker">
+
+                <span></span>
+                МЫ ЖДЁМ ВАС
+                <span></span>
+
+            </div>
+
+            <h2 class="section-title">
+
+                Найдите <em>нас</em>
+
+            </h2>
+
+            <p class="section-subtitle">
+
+                Будем рады видеть вас в гостях
+
+            </p>
+
+            <div class="map-frame">
+
+                <iframe title="Карта расположения ресторана"
+                        src="https://www.openstreetmap.org/export/embed.html?bbox=47.890596%2C56.622813%2C47.930596%2C56.642813&layer=mapnik&marker=56.632813%2C47.910596"
+                        loading="lazy">
+                </iframe>
+
+                <a class="map-note"
+                   href="https://www.openstreetmap.org/?mlat=56.640&mlon=47.900#map=15/56.640/47.900"
+                   target="_blank"
+                   rel="noopener">
+
+                    Открыть карту ↗
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+    <!-- =====================================
+         ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ
+    ====================================== -->
+
+    <section class="home-faq section-shell"
+             id="faq"
+             aria-labelledby="faq-title">
+
+        <div class="section-kicker">
+
+            <span></span>
+            ПОЛЕЗНАЯ ИНФОРМАЦИЯ
+            <span></span>
+
+        </div>
+
+        <h2 class="section-title" id="faq-title">
+
+            Частые <em>вопросы</em>
+
+        </h2>
+
+        <p class="section-subtitle">
+
+            Всё, что полезно знать перед посещением ресторана
+
+        </p>
+
+
+        <div class="home-faq-list">
+
+            <details>
+
+                <summary>
+                    Как забронировать стол?
+                </summary>
+
+                <p>
+                    Нажмите
+                    <a href="#booking" data-booking>
+                        «Забронировать стол»
+                    </a>
+                    и заполните форму или позвоните нам
+                    по номеру
+                    <a href="tel:+78362481717">
+                        +7 (8362) 48-17-17
+                    </a>.
+                </p>
+
+            </details>
+
+
+            <details>
+
+                <summary>
+                    Где посмотреть меню ресторана?
+                </summary>
+
+                <p>
+                    Все блюда можно посмотреть в разделе
+                    <a href="menu.html">«Меню»</a>.
+                </p>
+
+            </details>
+
+
+            <details>
+
+                <summary>
+                    Сколько стоит доставка?
+                </summary>
+
+                <p>
+                    Доставка стоит 250 ₽.
+                    При заказе от 2 000 ₽ — бесплатно.
+                    Подробнее в разделе
+                    <a href="delivery.html">«Доставка»</a>.
+                </p>
+
+            </details>
+
+
+            <details>
+
+                <summary>
+                    Можно ли забрать заказ самостоятельно?
+                </summary>
+
+                <p>
+                    Да. Выберите самовывоз при оформлении
+                    заказа. Стоимость доставки будет исключена
+                    из расчёта.
+                </p>
+
+            </details>
+
+
+            <details>
+
+                <summary>
+                    Можно ли заказать еду к определённому времени?
+                </summary>
+
+                <p>
+                    В форме оформления заказа предусмотрен
+                    выбор даты и желаемого времени получения.
+                </p>
+
+            </details>
+
+
+            <details>
+
+                <summary>
+                    Как указать пожелания к блюдам?
+                </summary>
+
+                <p>
+                    В форме оформления заказа есть отдельное
+                    поле для комментариев и пожеланий.
+                </p>
+
+            </details>
+
+
+            <details>
+
+                <summary>
+                    Как уточнить состав блюда?
+                </summary>
+
+                <p>
+                    Вы можете открыть подробную карточку блюда
+                    в меню или связаться с сотрудниками ресторана.
+                </p>
+
+            </details>
+
+
+            <details>
+
+                <summary>
+                    Можно ли отпраздновать особое событие в ресторане?
+                </summary>
+
+                <p>
+                    Свяжитесь с нами, чтобы обсудить дату,
+                    количество гостей и ваши пожелания.
+                </p>
+
+            </details>
+
+
+            <details>
+
+                <summary>
+                    Как оставить отзыв о посещении?
+                </summary>
+
+                <p>
+                    Перейдите в раздел
+                    <a href="reviews.html">«Отзывы»</a>
+                    и нажмите кнопку «Оставить отзыв».
+                </p>
+
+            </details>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         ФУТЕР
+    ====================================== -->
+
+    <footer class="footer" id="reviews">
+
+        <div class="footer__inner section-shell">
+
+            <a class="brand"
+               href="index.html"
+               aria-label="На главную">
+
+                <img class="brand__logo"
+                     src="image/logo1.1.webp"
+                     alt="МОСТ">
+
+            </a>
+
+            <div class="footer__socials">
+
+                <span>МЫ В СОЦИАЛЬНЫХ СЕТЯХ</span>
+
+                <a href="#" aria-label="ВКонтакте">
+                    ВКонтакте
+                </a>
+
+                <a href="#" aria-label="Telegram">
+                    Telegram
+                </a>
+
+                <a href="#" aria-label="WhatsApp">
+                    WhatsApp
+                </a>
+
+            </div>
+
+            <div class="footer__contact">
+
+                <a href="tel:+78362481717">
+                    +7 (8362) 48-17-17
+                </a>
+
+                <span>© 2026 RESTAURANT</span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         ЧАТ-ПОМОЩНИК МОСТ
+    ====================================== -->
+
+    <div class="restaurant-chat"
+         id="restaurantChat"
+         hidden>
+
+
+        <!-- ШАПКА ЧАТА -->
+
+        <div class="chat-header">
+
+            <div class="chat-avatar">
+
+                <img src="image/logo1.1.webp" alt="МОСТ">
+
+            </div>
+
+            <div class="chat-header-info">
+
+                <span class="chat-name">
+
+                    Помощник МОСТ
+
+                </span>
+
+                <span class="chat-description">
+
+                    Чем могу помочь?
+
+                </span>
+
+            </div>
+
+            <button class="chat-close"
+                    id="chatClose"
+                    type="button"
+                    aria-label="Закрыть чат">
+
+                &times;
+
+            </button>
+
+        </div>
+
+
+        <!-- ОБЛАСТЬ СООБЩЕНИЙ -->
+
+        <div class="chat-messages"
+             id="chatMessages"
+             aria-live="polite">
+
+            <div class="chat-message chat-message--bot">
+
+                Здравствуйте! Добро пожаловать в МОСТ.
+                Я помогу вам познакомиться с нашим рестораном.
+
+            </div>
+
+
+            <!-- БЫСТРЫЕ ВОПРОСЫ -->
+
+            <div class="chat-questions">
+
+                <button class="chat-question"
+                        type="button"
+                        data-keywords="меню|еда|блюда|цены|кухня"
+                        data-reply="В нашем меню вы можете познакомиться с блюдами ресторана."
+                        data-href="menu.html"
+                        data-action-label="Открыть меню">
+
+                    Посмотреть меню
+
+                </button>
+
+                <button class="chat-question"
+                        type="button"
+                        data-keywords="бронь|бронировать|бронирование|стол|забронировать"
+                        data-reply="Для бронирования заполните небольшую форму, указав количество гостей и дату визита."
+                        data-action="booking"
+                        data-action-label="Забронировать стол">
+
+                    Забронировать стол
+
+                </button>
+
+                <button class="chat-question"
+                        type="button"
+                        data-keywords="время|график|работа|открытие|закрытие"
+                        data-reply="Понедельник — четверг и воскресенье: 12:00–23:00. Пятница и суббота: 12:00–01:00.">
+
+                    Время работы
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ПОЛЕ ВВОДА -->
+
+        <form class="chat-form" id="chatForm">
+
+            <input class="chat-input"
+                   id="chatInput"
+                   type="text"
+                   placeholder="Напишите сообщение..."
+                   aria-label="Сообщение"
+                   autocomplete="off">
+
+            <button class="chat-send"
+                    type="submit"
+                    aria-label="Отправить сообщение">
+
+                &#10148;
+
+            </button>
+
+        </form>
+
+        <span id="chatFallback" hidden>
+
+            Пока я могу помочь с меню, бронированием
+            и временем работы ресторана.
+
+        </span>
+
+    </div>
+
+
+    <!-- КНОПКА ПОВТОРНОГО ОТКРЫТИЯ -->
+
+    <button class="chat-launcher"
+            id="chatLauncher"
+            type="button"
+            aria-label="Открыть чат"
+            hidden>
+
+        <svg viewBox="0 0 24 24"
+             width="26"
+             height="26"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7">
+
+            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                 8.5 8.5 0 0 1-7.6 4.7
+                 8.4 8.4 0 0 1-3.8-.9
+                 L3 21l1.9-5.7
+                 a8.4 8.4 0 0 1-.9-3.8
+                 8.5 8.5 0 0 1 4.7-7.6
+                 8.4 8.4 0 0 1 3.8-.9h.5
+                 a8.5 8.5 0 0 1 8 8z" />
+
+        </svg>
+
+    </button>
+
+</body>
+</html>

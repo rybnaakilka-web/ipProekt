@@ -1,0 +1,104 @@
+﻿/* =====================================
+   ПАСХАЛКА — ГУСЬ МОСТ
+====================================== */
+
+.secret-goose {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--goose-size, 40px);
+    height: var(--goose-size, 40px);
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 999;
+    opacity: 0;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity .8s ease, filter .8s ease;
+}
+
+    .secret-goose[hidden] {
+        display: none;
+    }
+
+    .secret-goose.is-visible {
+        opacity: 1;
+    }
+
+
+    /* ИЗОБРАЖЕНИЯ ГУСЯ */
+
+    .secret-goose img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        pointer-events: none;
+        user-select: none;
+        filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .15));
+    }
+
+
+/* ГУСЬ СТОИТ НА МЕСТЕ */
+
+.secret-goose__idle {
+    opacity: 1;
+}
+
+.secret-goose__walk {
+    opacity: 0;
+}
+
+
+/* ГУСЬ ИДЁТ */
+
+.secret-goose.is-walking .secret-goose__idle {
+    opacity: 0;
+}
+
+.secret-goose.is-walking .secret-goose__walk {
+    opacity: 1;
+}
+
+
+/* ПОВОРОТ ВЛЕВО */
+
+.secret-goose.is-left img {
+    transform: scaleX(-1);
+}
+
+
+/* ПЛАВНОЕ ИСЧЕЗНОВЕНИЕ */
+
+.secret-goose.is-disappearing {
+    opacity: 0;
+    filter: blur(7px);
+    pointer-events: none;
+}
+
+.secret-goose:focus-visible {
+    outline: 1px solid #b0273d;
+    outline-offset: 4px;
+    border-radius: 50%;
+}
+
+
+/* ОТКЛЮЧЕНИЕ АНИМАЦИЙ ПРИ НЕОБХОДИМОСТИ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .secret-goose {
+        transition: none;
+    }
+}
+.secret-goose {
+    z-index: 980;
+}
+
+    .secret-goose.is-visible:not(.is-disappearing) {
+        opacity: 1;
+        visibility: visible;
+    }

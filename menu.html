@@ -1,0 +1,298 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/webp" href="image/logo1.2.webp">
+    <title>Меню ресторана</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="navigation.css">
+    <script src="navigation.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <a class="brand" href="index.html#goose" aria-label="На главную">
+            <img class="brand__logo" src="image/logo1.1.webp" alt="МОСТ">
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Открыть меню" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="navigation" id="navigation">
+            <a href="index.html">Главная</a>
+            <a href="menu.html">Меню</a>
+            <a href="about_restaurant.html">О ресторане</a>
+            <a href="reviews.html">Отзывы</a>
+            <a href="hours.html">Время работы</a>
+            <a href="delivery.html">Доставка</a>
+        </nav>
+
+        <div class="header__actions">
+            <a class="header__phone" href="tel:+78362481717">
+                +7 (8362) 48-17-17
+            </a>
+
+            <a class="button button--dark button--header"
+               href="index.html#booking">
+                Забронировать стол
+            </a>
+        </div>
+    </header>
+
+    <main class="menu-page">
+        <section class="menu-intro">
+            <span class="menu-overline">ВКУС И АТМОСФЕРА</span>
+            <h1>Наше меню</h1>
+            <div class="intro-line"></div>
+            <p>Мы тщательно подбираем ингредиенты и создаём блюда, в которых сочетаются качество, свежесть и любовь к своему делу.</p>
+        </section>
+
+        <!-- Категория 1 -->
+        <section class="menu-category">
+            <div class="category-title"><h2>Закуски и салаты</h2></div>
+
+            <div class="menu-slider">
+                <button class="slider-arrow slider-prev" aria-label="Назад"><span>‹</span></button>
+                <div class="slider-window">
+                    <div class="dishes-track">
+                        <div class="dish-card" tabindex="0" data-title="Греческий салат" data-description="Свежие овощи, нежный сыр фета, маслины и ароматная заправка с оливковым маслом." data-composition="Помидоры, огурцы, перец, салат романо" data-weight="250 г" data-proteins="3" data-fats="12" data-carbs="8" data-calories="145" data-nutrition="Подходит для вегетарианцев" data-price="590 ₽">
+                            <div class="dish-image"><img src="image/греческий.png" alt="Греческий салат"></div>
+                            <div class="dish-content"><h3>Греческий салат</h3><p>Свежие овощи, нежный сыр фета, маслины и ароматная заправка с оливковым маслом.</p><div class="dish-footer"><span class="dish-price">590 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Цезарь с курицей" data-description="Сочное куриное филе, хрустящие листья салата, золотистые гренки, пармезан и классический соус «Цезарь»." data-composition="Курица, салат романо, пармезан, соус цезарь." data-weight="280 г" data-proteins="4" data-fats="14" data-carbs="10" data-calories="180" data-nutrition="Источник клетчатки" data-price="590 ₽">
+                            <div class="dish-image"><img src="image/цезарь с курицей.png" alt="Салат"></div>
+                            <div class="dish-content"><h3>Цезарь с курицей</h3><p>Сочное куриное филе, хрустящие листья салата, золотистые гренки, пармезан и классический соус «Цезарь».</p><div class="dish-footer"><span class="dish-price">590 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Цезарь с креветкой" data-description="Нежные креветки, свежие листья салата, хрустящие гренки, пармезан и ароматный соус «Цезарь»." data-composition="Креветки, салат романо, пармезан, соус цезарь." data-weight="180 г" data-proteins="5" data-fats="9" data-carbs="22" data-calories="195" data-nutrition="Содержит глютен" data-price="720 ₽">
+                            <div class="dish-image"><img src="image/цезарь с креветкой.png" alt="Цезарь с креветкой"></div>
+                            <div class="dish-content"><h3>Цезарь с креветкой</h3><p>Нежные креветки, свежие листья салата, хрустящие гренки, пармезан и ароматный соус «Цезарь».</p><div class="dish-footer"><span class="dish-price">720 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Брускетта с лососем, сыром и авокадо" data-description="Брускетта с лососем, сыром и авокадо. Идеальная закуска." data-composition="Хлеб, лосось, сливочный сыр, авокадо." data-weight="150 г" data-proteins="18" data-fats="12" data-carbs="2" data-calories="190" data-nutrition="Высокое содержание белка" data-price="790 ₽">
+                            <div class="dish-image"><img src="image/брускетта.png" alt="Брускетта с лососем, сливочным сыром и авокадо"></div>
+                            <div class="dish-content"><h3>Брускетта с лососем, сыром и авокадо</h3><p>Брускетта с лососем, сливочным сыром и авокадо. Идеальная закуска.</p><div class="dish-footer"><span class="dish-price">790 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Салат из свеклы с сыром сиртаки" data-description="Салат из свёклы с сыром сиртаки — сладкая свёкла, сливочный сыр и свежая зелень. Ярко и полезно." data-composition="Свёкла, сыр сиртаки, зелень, оливковое масло." data-weight="170 г" data-proteins="16" data-fats="14" data-carbs="6" data-calories="210" data-nutrition="Без глютена" data-price="390 ₽">
+                            <div class="dish-image"><img src="image/свекла.png" alt="Тартар"></div>
+                            <div class="dish-content"><h3>Салат из свеклы с сыром сиртаки</h3><p>Салат из свёклы с сыром сиртаки — сладкая свёкла, сливочный сыр и свежая зелень. Ярко и полезно.</p><div class="dish-footer"><span class="dish-price">390 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-arrow slider-next" aria-label="Вперед"><span>›</span></button>
+            </div>
+        </section>
+
+        <!-- Категория 5 -->
+
+        <section class="menu-category">
+            <div class="category-title"><h2>Бургеры</h2></div>
+            <div class="menu-slider">
+                <button class="slider-arrow slider-prev" aria-label="Назад"><span>‹</span></button>
+                <div class="slider-window">
+                    <div class="dishes-track">
+                        <div class="dish-card" tabindex="0" data-title="Вишнёвый бургер" data-description="Сочная котлета с пикантной вишнёвой ноткой в тёмной булочке." data-composition="Булочка, говяжья котлета, вишнёвый соус, сыр, салат, лук." data-weight="350 г" data-proteins="28" data-fats="18" data-carbs="5" data-calories="310" data-nutrition="Высокое содержание белка" data-price="790 ₽">
+                            <div class="dish-image"><img src="image/вишневый бургер.png" alt="Вишневый бургер"></div>
+                            <div class="dish-content"><h3>Вишнёвый бургер</h3><p>Сочная котлета с пикантной вишнёвой ноткой в тёмной булочке.</p><div class="dish-footer"><span class="dish-price">790 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Грибной бургер" data-description="Сочная котлета с шампиньонами и сыром в мягкой булочке." data-composition="Булочка, говяжья котлета, шампиньоны, сыр, салат, соус." data-weight="300 г" data-proteins="12" data-fats="20" data-carbs="35" data-calories="380" data-nutrition="Содержит глютен и лактозу" data-price="790 ₽">
+                            <div class="dish-image"><img src="image/грибной бургер.png" alt="Грибной бургер"></div>
+                            <div class="dish-content"><h3>Грибной бургер</h3><p>"Сочная котлета с шампиньонами и сыром в мягкой булочке..</p><div class="dish-footer"><span class="dish-price">790 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Вагю бургер" data-description="Сочный бургер из мраморной говядины вагю с сыром и свежими овощами в мягкой булочке." data-composition="Мраморная говядина вагю, сыр, салат, соус в мягкой булочке." data-weight="450 г" data-proteins="14" data-fats="16" data-carbs="40" data-calories="360" data-nutrition="Подходит для вегетарианцев" data-price="790 ₽">
+                            <div class="dish-image"><img src="image/вагю.png" alt="Вагю бургер."></div>
+                            <div class="dish-content"><h3>Вагю бургер</h3><p>Сочный бургер из мраморной говядины вагю с сыром и свежими овощами в мягкой булочке.</p><div class="dish-footer"><span class="dish-price">790 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Слоу бургер" data-description="Томлёная говядина с карамелизованным луком и сыром в мягкой булочке." data-composition="Булочка, томлёная говядина, карамелизованный лук, сыр, соус." data-weight="320 г" data-proteins="9" data-fats="14" data-carbs="42" data-calories="330" data-nutrition="Вегетарианское блюдо" data-price="790 ₽">
+                            <div class="dish-image"><img src="image/слоу.png" alt="Слоу бургер"></div>
+                            <div class="dish-content"><h3>Слоу бургер</h3><p>Томлёная говядина с карамелизованным луком и сыром в мягкой булочке.</p><div class="dish-footer"><span class="dish-price">790 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Демиглас" data-description="Сочная котлета с насыщенным соусом демиглас и сыром в мягкой булочке." data-composition="Булочка, говяжья котлета, соус демиглас, сыр, салат, лук." data-weight="280 г" data-proteins="24" data-fats="16" data-carbs="4" data-calories="260" data-nutrition="Богато Омега-3" data-price="790 ₽">
+                            <div class="dish-image"><img src="image/демиглас.png" alt="Семга"></div>
+                            <div class="dish-content"><h3>Демиглас</h3><p>Сочная котлета с насыщенным соусом демиглас и сыром в мягкой булочке.</p><div class="dish-footer"><span class="dish-price">790 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-arrow slider-next" aria-label="Вперед"><span>›</span></button>
+            </div>
+        </section>
+
+
+        <!-- Категория 2 -->
+        <section class="menu-category">
+            <div class="category-title"><h2>Основные блюда</h2></div>
+            <div class="menu-slider">
+                <button class="slider-arrow slider-prev" aria-label="Назад"><span>‹</span></button>
+                <div class="slider-window">
+                    <div class="dishes-track">
+                        <div class="dish-card" tabindex="0" data-title="Говяжьи щёчки с картофельным пюре и соусом демиглас" data-description="Сочное мясо прожарки medium rare." data-composition="Говяжьи щёчки, картофель, сливочное масло, молоко, соус демиглас." data-weight="350 г" data-proteins="28" data-fats="18" data-carbs="5" data-calories="310" data-nutrition="Высокое содержание белка" data-price="890 ₽">
+                            <div class="dish-image"><img src="image/говядина.png" alt="Мясо"></div>
+                            <div class="dish-content"><h3>Говяжьи щёчки с картофельным пюре и соусом демиглас</h3><p>Сочное мясо с овощами и фирменным соусом.</p><div class="dish-footer"><span class="dish-price">890 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Паста Карбонара с гуанчале, сливочным соусом и пармезаном" data-description="Классическая итальянская паста." data-composition="Спагетти, бекон, сливки, пармезан" data-weight="300 г" data-proteins="12" data-fats="20" data-carbs="35" data-calories="380" data-nutrition="Содержит глютен и лактозу" data-price="650 ₽">
+                            <div class="dish-image"><img src="image/карбонара.png" alt="Паста Карбонара с гуанчале, сливочным соусом и пармезаном"></div>
+                            <div class="dish-content"><h3>Паста Карбонара с гуанчале, сливочным соусом и пармезаном</h3><p>Паста с нежным сливочным соусом и сыром.</p><div class="dish-footer"><span class="dish-price">650 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Паста 5 сыров в сливочном соусе с пармезаном" data-description="Паста 5 сыров в сливочном соусе с пармезаном. — сливочная паста с пармезаном, горгонзолой, моцареллой, чеддером и эмменталем. Насыщенно и ароматно." data-composition="Паста, пармезан, горгонзола, моцарелла, чеддер, эмменталь." data-weight="450 г" data-proteins="14" data-fats="16" data-carbs="40" data-calories="360" data-nutrition="Подходит для вегетарианцев" data-price="720 ₽">
+                            <div class="dish-image"><img src="image/5 сыров.png" alt="Паста 5 сыров в сливочном соусе с пармезаном."></div>
+                            <div class="dish-content"><h3>Паста 5 сыров в сливочном соусе с пармезаном</h3><p>Паста, пармезан, горгонзола, моцарелла, чеддер, эмменталь.</p><div class="dish-footer"><span class="dish-price">720 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Чёрные спагетти с креветкой в сливочном соусе" data-description="Нежная паста с морепродуктами и сливочной ноткой." data-composition="Чёрные спагетти, креветки, сливки, чеснок, пармезан." data-weight="320 г" data-proteins="9" data-fats="14" data-carbs="42" data-calories="330" data-nutrition="Вегетарианское блюдо" data-price="790 ₽">
+                            <div class="dish-image"><img src="image/черные спагетти.png" alt="Спагетти"></div>
+                            <div class="dish-content"><h3>Чёрные спагетти с креветкой в сливочном соусе</h3><p>Нежная паста с морепродуктами и сливочной ноткой.</p><div class="dish-footer"><span class="dish-price">790 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Филе мурманского лосося на гриле" data-description="Филе мурманского лосося — нежная рыба с насыщенным вкусом, идеальна для запекания и гриля." data-composition="Филе лосося, оливковое масло, лимон, соль, перец." data-weight="280 г" data-proteins="24" data-fats="16" data-carbs="4" data-calories="260" data-nutrition="Богато Омега-3" data-price="1200 ₽">
+                            <div class="dish-image"><img src="image/филе лосося.png" alt="Семга"></div>
+                            <div class="dish-content"><h3>Филе мурманского лосося на гриле</h3><p>Филе семги со шпинатом и лимоном.</p><div class="dish-footer"><span class="dish-price">1200 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-arrow slider-next" aria-label="Вперед"><span>›</span></button>
+            </div>
+        </section>
+
+        <!-- Категория 3 -->
+        <section class="menu-category">
+            <div class="category-title"><h2>Десерты</h2></div>
+            <div class="menu-slider">
+                <button class="slider-arrow slider-prev" aria-label="Назад"><span>‹</span></button>
+                <div class="slider-window">
+                    <div class="dishes-track">
+                        <div class="dish-card" tabindex="0" data-title="Брауни с кешью и сливочным кремом" data-description="Шоколадный десерт с ореховой ноткой и нежным кремом." data-composition="Шоколад, сливочное масло, яйца, сахар, мука, кешью, сливки." data-weight="150 г" data-proteins="6" data-fats="18" data-carbs="25" data-calories="290" data-nutrition="Содержит кофеин" data-price="490 ₽">
+                            <div class="dish-image"><img src="image/брауни.png" alt="Брауни с кешью и сливочным кремом"></div>
+                            <div class="dish-content"><h3>Брауни с кешью и сливочным кремом</h3><p>Классический десерт с маскарпоне и кофе.</p><div class="dish-footer"><span class="dish-price">490 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Чизкейк «Джокер» с фисташкой" data-description="Авторский десерт на основе сливочного сыра с насыщенной фисташковой ноткой и бархатистой текстурой." data-composition="Сливочный сыр, сливки, сахар, яйца, фисташка, печенье, сливочное масло." data-weight="180 г" data-proteins="4" data-fats="12" data-carbs="30" data-calories="240" data-nutrition="Без орехов" data-price="590 ₽">
+                            <div class="dish-image"><img src="image/чизкейк.png" alt="Чизкейк «Джокер» с фисташкой"></div>
+                            <div class="dish-content"><h3>Чизкейк «Джокер» с фисташкой</h3><p>Нежный крем, свежие ягоды и сладкая глазурь.</p><div class="dish-footer"><span class="dish-price">590 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="«Павлова» с лимонным курдом" data-description="Воздушная меренга с хрустящей корочкой, нежным лимонным курдом и сливочным кремом." data-composition="Меренга (белки, сахар), сливки, лимонный курд (лимон, сахар, яйца, масло)." data-weight="200 г" data-proteins="5" data-fats="15" data-carbs="45" data-calories="340" data-nutrition="Содержит глютен" data-price="590 ₽">
+                            <div class="dish-image"><img src="image/павлова.png" alt="«Павлова» с лимонным курдом"></div>
+                            <div class="dish-content"><h3>«Павлова» с лимонным курдом</h3><p>ююю</p><div class="dish-footer"><span class="dish-price">590 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Мороженое (1 шарик)" data-description="Классическое мороженое МОСТ (в ассортименте)." data-composition="Молоко, сливки, сахар, яичный желток, ваниль." data-weight="160 г" data-proteins="7" data-fats="22" data-carbs="28" data-calories="340" data-nutrition="Содержит лактозу" data-price="210 ₽">
+                            <div class="dish-image"><img src="image/мороженое.png" alt="Чизкейк"></div>
+                            <div class="dish-content"><h3>Мороженое (1 шарик)</h3><p>Сливочный чизкейк с ягодным соусом.</p><div class="dish-footer"><span class="dish-price">210 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Шоколадный фондан" data-description="Горячий шоколадный кекс с жидким центром." data-composition="Черный шоколад, масло, мука, яйца, мороженое" data-weight="140 г" data-proteins="5" data-fats="24" data-carbs="32" data-calories="380" data-nutrition="Подается горячим" data-price="480 ₽">
+                            <div class="dish-image"><img src="image/фондан.png" alt="Фондан"></div>
+                            <div class="dish-content"><h3>Шоколадный фондан</h3><p>Горячий кекс с жидким центром и мороженым.</p><div class="dish-footer"><span class="dish-price">480 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-arrow slider-next" aria-label="Вперед"><span>›</span></button>
+            </div>
+        </section>
+
+        <!-- Категория 4 -->
+        <section class="menu-category">
+            <div class="category-title"><h2>Напитки</h2></div>
+            <div class="menu-slider">
+                <button class="slider-arrow slider-prev" aria-label="Назад"><span>‹</span></button>
+                <div class="slider-window">
+                    <div class="dishes-track">
+                        <div class="dish-card" tabindex="0" data-title="Мартини Фиеро-тоник" data-description="У итальянцев есть хорошая привычка: не переходить от рабочего дня сразу к домашним делам. Сначала — aperitivo!" data-composition="Маскарпоне, савоярди, эспрессо, какао" data-weight="150 г" data-proteins="6" data-fats="18" data-carbs="25" data-calories="290" data-nutrition="Содержит кофеин" data-price="390 ₽">
+                            <div class="dish-image"><img src="image/тоник.jpg" alt="Мартини Фиеро-тоник"></div>
+                            <div class="dish-content"><h3>Мартини Фиеро-тоник</h3><p>Классический итальянский aperitivo!</p><div class="dish-footer"><span class="dish-price">390 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Чизкейк Джокер с фисташкой" data-description="Бумажные самолётики обычно запускают. А у нас заказывают! Крепкий, яркий, с приятной горчинкой и свежим послевкусием." data-composition="Бурбон, апероль, амаро и цитрус" data-weight="180 г" data-proteins="4" data-fats="12" data-carbs="30" data-calories="240" data-nutrition="Без орехов" data-price="420 ₽">
+                            <div class="dish-image"><img src="image/самолет.jpg" alt="Чизкейк Джокер с фисташкой"></div>
+                            <div class="dish-content"><h3>Чизкейк Джокер с фисташкой</h3><p>Нежный крем, свежие ягоды и сладкая глазурь.</p><div class="dish-footer"><span class="dish-price">420 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Морс домашний" data-description="Освежающий ягодный напиток с лёгкой кислинкой." data-composition="Брусника, вода, сахар." data-weight="200 г" data-proteins="5" data-fats="15" data-carbs="45" data-calories="340" data-nutrition="Содержит глютен" data-price="80 ₽">
+                            <div class="dish-image"><img src="image/морс.png" alt="морс"></div>
+                            <div class="dish-content"><h3>Морс домашний</h3><p>Освежающий ягодный напиток с лёгкой кислинкой.</p><div class="dish-footer"><span class="dish-price">80 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Молочный коктейль" data-description="Бархатистый сливочный напиток на основе молока и мороженого с тонкой ванильной ноткой." data-composition="Творожный сыр, сливки, печенье, ягоды" data-weight="160 г" data-proteins="7" data-fats="22" data-carbs="28" data-calories="340" data-nutrition="Содержит лактозу" data-price="350 ₽">
+                            <div class="dish-image"><img src="image/коктейль.png" alt="коктейль"></div>
+                            <div class="dish-content"><h3>Молочный коктейль</h3><p>Бархатистый сливочный напиток на основе молока и мороженого с тонкой ванильной ноткой.</p><div class="dish-footer"><span class="dish-price">350 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                        <div class="dish-card" tabindex="0" data-title="Какао" data-description="Согревающий шоколадный напиток с бархатистой текстурой." data-composition="Молоко, какао, сахар." data-weight="140 г" data-proteins="5" data-fats="24" data-carbs="32" data-calories="380" data-nutrition="Подается горячим" data-price="260 ₽">
+                            <div class="dish-image"><img src="image/какао.png" alt="Фондан"></div>
+                            <div class="dish-content"><h3>Какао</h3><p>Согревающий шоколадный напиток с бархатистой текстурой.</p><div class="dish-footer"><span class="dish-price">260 ₽</span><span class="dish-more">Подробнее →</span></div></div>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-arrow slider-next" aria-label="Вперед"><span>›</span></button>
+            </div>
+        </section>
+
+        <section class="menu-bottom">
+            <p>Будем рады видеть вас в нашем ресторане!</p>
+            <a href="index.html">Вернуться на главную</a>
+        </section>
+        <section class="menu-coming-soon">
+
+            <span class="menu-coming-soon__line"></span>
+
+            <h2>
+                Скоро будет добавлено ещё<br>
+                <em>море разных вкусов</em>
+            </h2>
+
+            <span class="menu-coming-soon__line"></span>
+
+        </section>
+    </main>
+
+    <footer class="footer">
+
+        <div class="footer__inner section-shell">
+
+            <a class="brand" href="index.html">
+                <img class="brand__logo"
+                     src="image/logo1.1.webp"
+                     alt="МОСТ">
+            </a>
+
+            <div class="footer__contact">
+
+                <a href="tel:+78362481717">
+                    +7 (8362) 48-17-17
+                </a>
+
+                <span>© 2026 МОСТ</span>
+
+            </div>
+
+        </div>
+
+    </footer>
+    <button class="scroll-to-top" aria-label="Наверх"></button>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <div id="dishModal" class="dish-modal" aria-hidden="true">
+        <div class="dish-modal-content">
+            <button class="modal-close" aria-label="Закрыть">×</button>
+            <div class="modal-image"><img id="modalImage" src="" alt=""></div>
+            <div class="modal-info">
+                <span class="modal-overline">НАШЕ МЕНЮ</span>
+                <h2 id="modalTitle">Название блюда</h2>
+                <p id="modalDescription" class="modal-description"></p>
+                <div class="modal-divider"></div>
+                <h3>Состав блюда</h3>
+                <p id="modalComposition" class="modal-composition"></p>
+                <p id="modalWeight" class="modal-weight">Масса порции: <strong></strong></p>
+                <div class="modal-divider"></div>
+                <h3>Пищевая ценность</h3>
+                <div class="nutrition-grid">
+                    <div class="nutrition-item"><span id="modalProteins">-</span><small>Белки</small></div>
+                    <div class="nutrition-item"><span id="modalFats">-</span><small>Жиры</small></div>
+                    <div class="nutrition-item"><span id="modalCarbs">-</span><small>Углеводы</small></div>
+                    <div class="nutrition-item"><span id="modalCalories">-</span><small>Ккал</small></div>
+                </div>
+                <p id="modalNutrition" class="nutrition-description"></p>
+                <div id="modalPrice" class="modal-price"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="menu.js"></script>
+</body>
+</html>

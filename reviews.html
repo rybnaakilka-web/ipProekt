@@ -1,0 +1,555 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/webp" href="image/logo1.2.webp">
+    <title>МОСТ | Отзывы</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="navigation.css">
+    <link rel="stylesheet" href="logo.css">
+    <link rel="stylesheet" href="reviews.css">
+
+    <script src="navigation.js" defer></script>
+    <script src="reviews.js" defer></script>
+
+</head>
+
+<body class="reviews-page">
+
+    <!-- ХЕДЕР -->
+
+    <header class="header">
+
+        <a class="brand" href="index.html#goose">
+            <img class="brand__logo" src="image/logo1.1.webp" alt="МОСТ">
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Открыть меню"
+                aria-expanded="false">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <nav class="navigation" id="navigation">
+
+            <a href="index.html">Главная</a>
+            <a href="menu.html">Меню</a>
+            <a href="about_restaurant.html">О ресторане</a>
+            <a href="reviews.html" aria-current="page">Отзывы</a>
+            <a href="hours.html">Время работы</a>
+            <a href="delivery.html">Доставка</a>
+
+        </nav>
+
+        <div class="header__actions">
+
+            <a class="header__phone" href="tel:+78362481717">
+                +7 (8362) 48-17-17
+            </a>
+
+            <a class="button button--dark button--header"
+               href="index.html#booking">
+                Забронировать стол
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ОСНОВНАЯ ЧАСТЬ -->
+
+    <main class="reviews-main">
+
+        <section class="reviews-intro">
+
+            <div class="reviews-kicker">
+                <span></span>
+                МНЕНИЯ НАШИХ ГОСТЕЙ
+                <span></span>
+            </div>
+
+            <h1>Ваши <em>впечатления</em></h1>
+
+            <p>
+                Нам важно знать, какие эмоции остаются
+                у наших гостей после посещения ресторана.
+            </p>
+
+            <small class="reviews-demo">
+                Демонстрационные отзывы
+            </small>
+
+        </section>
+
+
+        <!-- ПАНЕЛЬ УПРАВЛЕНИЯ -->
+
+        <section class="reviews-toolbar">
+
+            <div class="reviews-summary">
+
+                <div class="reviews-average" id="reviewsAverage">
+                    0
+                </div>
+
+                <div>
+
+                    <div class="reviews-average-stars"
+                         id="reviewsAverageStars">
+                    </div>
+
+                    <span class="reviews-count">
+                        Количество отзывов:
+                        <span id="reviewsCount">0</span>
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- ПЕРЕКЛЮЧАТЕЛЬ ВИДА -->
+            <button class="leave-review-button"
+                    id="leaveReviewButton"
+                    type="button">
+
+                Оставить отзыв
+
+            </button>
+            <div class="reviews-view">
+
+                <button class="view-button"
+                        type="button"
+                        id="listView"
+                        aria-pressed="false">
+
+                    <svg width="19" height="19"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5">
+
+                        <path d="M8 5h13M8 12h13M8 19h13" />
+                        <path d="M3 5h1M3 12h1M3 19h1" />
+
+                    </svg>
+
+                    Список
+
+                </button>
+
+                <button class="view-button is-active"
+                        type="button"
+                        id="gridView"
+                        aria-pressed="true">
+
+                    <svg width="19" height="19"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5">
+
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+
+                    </svg>
+
+                    Карточки
+
+                </button>
+
+            </div>
+
+        </section>
+
+        
+        <!-- ОТЗЫВЫ СОЗДАЮТСЯ ЧЕРЕЗ JAVASCRIPT -->
+
+        <section class="reviews-container reviews-grid"
+                 id="reviewsContainer"
+                 data-open-label="Читать полностью">
+        </section>
+
+
+        <!-- ЗАКЛЮЧИТЕЛЬНАЯ ЧАСТЬ -->
+
+        <section class="reviews-bottom">
+
+            <h2>Будем рады видеть <em>вас</em></h2>
+
+            <p>
+                Приходите за новыми впечатлениями.
+            </p>
+
+            <a class="button button--dark"
+               href="index.html#booking"
+               data-booking>
+
+                Забронировать стол
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- МОДАЛЬНОЕ ОКНО ПОЛНОГО ОТЗЫВА -->
+
+    <dialog class="review-modal"
+            id="reviewModal"
+            aria-labelledby="modalReviewName">
+
+        <button class="review-modal-close"
+                id="reviewModalClose"
+                type="button"
+                aria-label="Закрыть отзыв">
+
+            &times;
+
+        </button>
+
+        <div class="review-modal-header">
+
+            <div class="review-avatar review-avatar--large"
+                 aria-hidden="true">
+            </div>
+
+            <div class="review-modal-user">
+
+                <h2 id="modalReviewName"></h2>
+
+                <div class="review-stars"
+                     id="modalReviewStars">
+                </div>
+
+                <span class="review-date"
+                      id="modalReviewDate">
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="review-modal-divider"></div>
+
+        <p class="review-modal-text"
+           id="modalReviewText">
+        </p>
+
+    </dialog>
+    <!-- =====================================
+         ФОРМА СОЗДАНИЯ ОТЗЫВА
+    ====================================== -->
+
+    <dialog class="review-modal leave-review-modal"
+            id="leaveReviewModal"
+            aria-labelledby="leaveReviewTitle">
+
+        <button class="review-modal-close"
+                id="leaveReviewClose"
+                type="button"
+                aria-label="Закрыть форму">
+
+            &times;
+
+        </button>
+
+        <div class="leave-review-heading">
+
+            <span class="leave-review-overline">
+                МОСТ
+            </span>
+
+            <h2 id="leaveReviewTitle">
+                Оставить отзыв
+            </h2>
+
+            <p>
+                Поделитесь своими впечатлениями
+            </p>
+
+        </div>
+
+        <form class="leave-review-form"
+              id="leaveReviewForm">
+
+            <!-- ИМЯ -->
+
+            <div class="leave-review-field">
+
+                <label for="reviewAuthor">
+                    Укажите ваше имя
+                </label>
+
+                <input type="text"
+                       id="reviewAuthor"
+                       class="leave-review-input"
+                       placeholder="Ваше имя"
+                       maxlength="60"
+                       required>
+
+            </div>
+
+            <!-- ОЦЕНКА -->
+
+            <fieldset class="leave-review-rating">
+
+                <legend>
+                    Оцените посещение нашего ресторана
+                </legend>
+
+                <div class="rating-stars">
+
+                    <input type="radio" name="rating"
+                           id="rating5" value="5" required>
+                    <label for="rating5" aria-label="5 звёзд">
+                        &#9733;
+                    </label>
+
+                    <input type="radio" name="rating"
+                           id="rating4" value="4">
+                    <label for="rating4" aria-label="4 звезды">
+                        &#9733;
+                    </label>
+
+                    <input type="radio" name="rating"
+                           id="rating3" value="3">
+                    <label for="rating3" aria-label="3 звезды">
+                        &#9733;
+                    </label>
+
+                    <input type="radio" name="rating"
+                           id="rating2" value="2">
+                    <label for="rating2" aria-label="2 звезды">
+                        &#9733;
+                    </label>
+
+                    <input type="radio" name="rating"
+                           id="rating1" value="1">
+                    <label for="rating1" aria-label="1 звезда">
+                        &#9733;
+                    </label>
+
+                </div>
+
+            </fieldset>
+
+            <!-- ТЕКСТ ОТЗЫВА -->
+
+            <div class="leave-review-field">
+
+                <label for="reviewMessage">
+
+                    Напишите ваши впечатления
+                    от посещения нашего ресторана
+
+                </label>
+
+                <textarea id="reviewMessage"
+                          class="leave-review-input"
+                          placeholder="Расскажите о вашем посещении..."
+                          rows="5"
+                          maxlength="2000"
+                          required></textarea>
+
+            </div>
+
+            <button class="leave-review-submit"
+                    type="submit">
+
+                Оставить отзыв
+
+            </button>
+
+            <p class="leave-review-note">
+
+                Дата устанавливается автоматически.
+
+            </p>
+
+        </form>
+
+    </dialog>
+
+    <!-- КНОПКА НАВЕРХ -->
+
+    <button class="scroll-to-top"
+            id="scrollToTop"
+            type="button"
+            aria-label="Вернуться наверх">
+    </button>
+
+
+    <!-- ФУТЕР -->
+
+    <footer class="footer">
+
+        <div class="footer__inner section-shell">
+
+            <a class="brand" href="index.html">
+                <img class="brand__logo"
+                     src="image/logo1.1.webp"
+                     alt="МОСТ">
+            </a>
+
+            <div class="footer__contact">
+
+                <a href="tel:+78362481717">
+                    +7 (8362) 48-17-17
+                </a>
+
+                <span>© 2026 МОСТ</span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         БАЗА ДЕМОНСТРАЦИОННЫХ ОТЗЫВОВ
+    ====================================== -->
+
+    <script type="application/json" id="reviewsData">
+        [
+            {
+                "name": "Анна К.",
+                "rating": 5,
+                "date": "18 декабря 2026",
+                "text": "Очень уютное место! Пришли с подругой на ужин и остались довольны. Понравились интерьер, внимательное обслуживание и красивые подачи блюд. Атмосфера располагает к долгим разговорам. Обязательно вернёмся снова."
+            },
+            {
+                "name": "Дмитрий М.",
+                "rating": 5,
+                "date": "17 декабря 2026",
+                "text": "Отмечали семейное событие. Всё прошло замечательно, блюда подавались вовремя, персонал был приветливым. Отдельно хочется отметить оформление зала."
+            },
+            {
+                "name": "Елена В.",
+                "rating": 4,
+                "date": "15 декабря 2026",
+                "text": "Приятное заведение с красивым интерьером. Еда понравилась, хотя пришлось немного подождать горячее. В остальном впечатления положительные."
+            },
+            {
+                "name": "Александр П.",
+                "rating": 5,
+                "date": "14 декабря 2026",
+                "text": "Прекрасное место для встречи с друзьями. Удобное расположение, интересное меню и спокойная атмосфера. Хорошее впечатление с самого входа."
+            },
+            {
+                "name": "Мария С.",
+                "rating": 5,
+                "date": "12 декабря 2026",
+                "text": "Очень понравилось обслуживание. Официант помог определиться с выбором блюд, а десерт оказался замечательным завершением вечера."
+            },
+            {
+                "name": "Иван Р.",
+                "rating": 4,
+                "date": "10 декабря 2026",
+                "text": "Хорошее заведение, интересный выбор блюд. В зале было немного шумно, но кухня и обслуживание оставили приятное впечатление."
+            },
+            {
+                "name": "Ольга Н.",
+                "rating": 5,
+                "date": "9 декабря 2026",
+                "text": "Понравилось буквально всё: от интерьера до подачи десертов. Видно внимание к деталям и желание сделать посещение комфортным."
+            },
+            {
+                "name": "Кирилл А.",
+                "rating": 5,
+                "date": "7 декабря 2026",
+                "text": "Зашли пообедать и неожиданно открыли для себя приятное место. Блюда вкусные, обслуживание ненавязчивое. Хороший вариант для спокойной встречи."
+            },
+            {
+                "name": "Виктория Л.",
+                "rating": 5,
+                "date": "5 декабря 2026",
+                "text": "Красивый ресторан с особенной атмосферой. Особенно понравилось освещение вечером. Получилось много красивых фотографий."
+            },
+            {
+                "name": "Артём Б.",
+                "rating": 4,
+                "date": "3 декабря 2026",
+                "text": "В целом понравилось. Хотелось бы немного больше вариантов десертов, но основные блюда были очень хорошими."
+            },
+            {
+                "name": "Полина Д.",
+                "rating": 5,
+                "date": "30 ноября 2026",
+                "text": "Приходили всей семьёй. Каждый нашёл что-то подходящее для себя. Приятно удивили дружелюбное обслуживание и уютный зал."
+            },
+            {
+                "name": "Максим Т.",
+                "rating": 5,
+                "date": "28 ноября 2026",
+                "text": "Запомнилась необычная подача блюд. Понравилось, что персонал подробно рассказал о составе и помог сделать выбор."
+            },
+            {
+                "name": "Дарья Ф.",
+                "rating": 5,
+                "date": "25 ноября 2026",
+                "text": "Отличное место для небольшого праздника. Вечер прошёл в комфортной атмосфере, а кухня приятно удивила."
+            },
+            {
+                "name": "Сергей Г.",
+                "rating": 4,
+                "date": "22 ноября 2026",
+                "text": "Интересное меню и аккуратное оформление. В выходные лучше заранее планировать визит. В целом остались довольны."
+            },
+            {
+                "name": "Алина З.",
+                "rating": 5,
+                "date": "20 ноября 2026",
+                "text": "Очень понравился стиль заведения. Всё выглядит современно и при этом уютно. Хорошее место, чтобы отдохнуть от городской суеты."
+            },
+            {
+                "name": "Никита Е.",
+                "rating": 5,
+                "date": "18 ноября 2026",
+                "text": "Порадовали качество блюд и внимание сотрудников. Впечатления остались приятные, хочется попробовать другие позиции меню."
+            },
+            {
+                "name": "София М.",
+                "rating": 5,
+                "date": "15 ноября 2026",
+                "text": "Пришли на встречу с друзьями. Было очень комфортно, никто не торопил, смогли спокойно пообщаться и поужинать."
+            },
+            {
+                "name": "Роман К.",
+                "rating": 3,
+                "date": "12 ноября 2026",
+                "text": "Интерьер и кухня понравились, но в этот вечер обслуживание оказалось медленнее, чем ожидали. Надеюсь, в следующий раз впечатление будет лучше."
+            },
+            {
+                "name": "Ксения В.",
+                "rating": 5,
+                "date": "9 ноября 2026",
+                "text": "Замечательное место для спокойного вечера. Особенно хочется отметить красивую сервировку и приятную музыку."
+            },
+            {
+                "name": "Андрей С.",
+                "rating": 5,
+                "date": "6 ноября 2026",
+                "text": "Остались довольны посещением. Интересные сочетания вкусов, приятный интерьер и приветливый персонал. Хорошее место для особенного повода."
+            }
+        ]
+    </script>
+
+</body>
+</html>
